@@ -3341,3 +3341,12 @@ body {
     height: 36px;
   }
 }
+
+.hero-book-pen-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c75b2a 0%, #9f4018 100%);
+  color: #fffdf8;
+  border-radius: 10px;
+}
