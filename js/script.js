@@ -64,7 +64,7 @@
         subtitle: 'Wake up to quiet mountain slopes, pine breeze & tea-garden warmth'
       },
       {
-        imgUrl: CUSTOM_SECTION_IMGS.mistyCottages,
+        imgUrl: CUSTOM_SECTION_IMGS.hilltopStay,
         caption: 'Misty Hill Mornings · Clouds Over the Valley',
         subtitle: 'Slow peaceful mornings surrounded by Darjeeling mist near Mirik & Tabakoshi'
       },
@@ -438,7 +438,7 @@
         tag: "হোমস্টের কাছের ঝর্ণা (মালিকের নির্দেশনা নিন)",
         subtitle: "Ask the host for the local village trail and safe seasonal water-flow tips.",
         mapUrl: null,
-        img: CUSTOM_SECTION_IMGS.mistyCottages
+        img: CUSTOM_SECTION_IMGS.hilltopStay
       },
       {
         name: "Rangbhang Riverside",
@@ -646,7 +646,7 @@
       subtitle: "Slow mornings in the clouds near Molatey Tea Garden & Tabakoshi valley.",
       tariff: "From ₹1,300 + taxes / person",
       meta: "Couple Friendly · Confirm meal plan & room availability on WhatsApp",
-      image: CUSTOM_SECTION_IMGS.mistyCottages,
+      image: CUSTOM_SECTION_IMGS.hilltopStay,
       videoUrl: ""
     },
     {
@@ -741,7 +741,9 @@
     updateLiveOfferRibbon();
     if (!roomsShortsTrack) return;
     roomsShortsTrack.innerHTML = '';
-    ROOMS_SHORTS_CONFIG.forEach((item, idx) => {
+    const loopedShorts = [...ROOMS_SHORTS_CONFIG, ...ROOMS_SHORTS_CONFIG];
+    loopedShorts.forEach((item, rawIdx) => {
+      const idx = rawIdx % ROOMS_SHORTS_CONFIG.length;
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'short-card';
@@ -1420,7 +1422,7 @@
   }
 
   /* ==================== CLOSING PAGES 1–3 LOGIC ==================== */
-  if (document.getElementById('splitCtaImg')) document.getElementById('splitCtaImg').src = CUSTOM_SECTION_IMGS.mistyCottages; //  ROUTE_EXTRA_IMGS.lake;
+  if (document.getElementById('splitCtaImg')) document.getElementById('splitCtaImg').src = CUSTOM_SECTION_IMGS.hilltopStay; //  ROUTE_EXTRA_IMGS.lake;
   document.getElementById('splitBookBtn').addEventListener('click', openBookingPopup);
 
   const GUIDE_CONTENT = {
@@ -1563,5 +1565,38 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
     });
   });
+
+
+  /* ==================== V12 SLOW CIRCULAR AUTO-SCROLL FOR ROOMS REELS ==================== */
+  if (roomsShortsTrack) {
+    let reelPaused = false;
+    let resumeTimer = null;
+    const pauseReels = () => {
+      reelPaused = true;
+      clearTimeout(resumeTimer);
+    };
+    const resumeReelsLater = () => {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { reelPaused = false; }, 1800);
+    };
+    roomsShortsTrack.addEventListener('pointerdown', pauseReels, { passive: true });
+    roomsShortsTrack.addEventListener('touchstart', pauseReels, { passive: true });
+    roomsShortsTrack.addEventListener('mouseenter', pauseReels);
+    roomsShortsTrack.addEventListener('pointerup', resumeReelsLater, { passive: true });
+    roomsShortsTrack.addEventListener('touchend', resumeReelsLater, { passive: true });
+    roomsShortsTrack.addEventListener('mouseleave', resumeReelsLater);
+
+    function stepCircularReels() {
+      if (!reelPaused && roomsShortsTrack.scrollWidth > roomsShortsTrack.clientWidth) {
+        const halfWidth = roomsShortsTrack.scrollWidth / 2;
+        roomsShortsTrack.scrollLeft += 0.55;
+        if (roomsShortsTrack.scrollLeft >= halfWidth) {
+          roomsShortsTrack.scrollLeft -= halfWidth;
+        }
+      }
+      requestAnimationFrame(stepCircularReels);
+    }
+    requestAnimationFrame(stepCircularReels);
+  }
 
 })();

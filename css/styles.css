@@ -3800,3 +3800,91 @@ html, body {
     padding: 0 10px !important;
   }
 }
+
+/* ==================== V12 POLISH: FULL-SCREEN REELS, 7-COL CALENDAR FIX & SEAMLESS FOOTER BLEND ==================== */
+/* Seamless gradient blend of Split CTA Hilltop Image into Dark Espresso Footer (#292522) */
+.split-cta-right {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.split-cta-right::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 55%;
+  background: linear-gradient(to bottom, rgba(41, 37, 34, 0) 0%, rgba(41, 37, 34, 0.72) 62%, #292522 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+.split-cta-right img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+@media (max-width: 768px) {
+  /* Full-Width Edge-to-Edge Reels Track (Zero Side Padding Waste) */
+  .rooms-shorts-band {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .rooms-shorts-band .rooms-shorts-head,
+  .rooms-shorts-band .live-offer-ribbon {
+    margin-left: 14px !important;
+    margin-right: 14px !important;
+  }
+  .rooms-shorts-track {
+    width: 100vw !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    gap: 12px !important;
+    scroll-snap-type: none !important; /* Allow smooth continuous circular auto-scroll */
+  }
+  .short-card {
+    min-width: 76vw !important;
+    width: 76vw !important;
+    max-width: 300px !important;
+  }
+
+  /* Calendar: Perfect 7-Column Fit (Zero Right-Side Clipping on 360px+) */
+  .real-cal-card {
+    padding: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .real-cal-header {
+    padding: 12px 10px 8px !important;
+  }
+  .real-cal-body {
+    padding: 10px 4px !important;
+  }
+  .real-cal-dows {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+  }
+  .cal-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    width: 100% !important;
+  }
+  .cal-day {
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 5px 1px !important;
+    box-sizing: border-box !important;
+  }
+  .cal-day-num {
+    font-size: 12.5px !important;
+  }
+  .cal-day-tag {
+    font-size: 8.5px !important;
+    letter-spacing: 0 !important;
+  }
+}
