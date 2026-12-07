@@ -2,8 +2,8 @@
  * Gyalsang Homestay — Shared Live Store (Frontend + Backend Sync)
  * ---------------------------------------------------------------
  * Works in TWO modes:
- * 1. Instant Local Mode (default): Syncs owner-login.html <-> index.html live via localStorage.
- * 2. Live Backend Mode: Set API_BASE_URL (e.g. 'https://your-api.onrender.com') to sync via Node.js + Supabase.
+ * 1. Instant Local Mode (fallback): Syncs owner-login.html <-> index.html via localStorage.
+ * 2. Live Backend Mode (active): Syncs via Node.js + Supabase on Render.
  */
 (function (global) {
   'use strict';
@@ -11,11 +11,11 @@
   const STORAGE_KEY = 'gyalsang_owner_control_v1';
   const SESSION_KEY = 'gyalsang_owner_session_v1';
 
-  // Set this to your deployed backend URL when live (e.g., 'https://gyalsang-api.onrender.com')
-  const API_BASE_URL = '';
+  // Live Render Backend API URL
+  const API_BASE_URL = 'https://gyalsang-homestay-website.onrender.com';
   const PROPERTY_SLUG = 'gyalsang-homestay';
 
-  // Default demo state matching existing website config (editable by owner in owner-login.html)
+  // Default fallback state matching existing website config (editable by owner in owner-login.html)
   const DEFAULT_STATE = {
     propertySlug: PROPERTY_SLUG,
     propertyName: 'Gyalsang Homestay',
