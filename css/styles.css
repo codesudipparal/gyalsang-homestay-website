@@ -3532,3 +3532,162 @@ html, body {
     border-radius: 18px !important;
   }
 }
+
+/* ==================== V8 INSTAGRAM-STYLE VISUAL-FIRST MOBILE UX & BUG FIXES ==================== */
+.insta-story-bar {
+  display: none;
+}
+.hero-instant-trust {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.hit-star {
+  background: #fffdf8;
+  border: 1px solid #e3d9c8;
+  color: #221c17;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.hit-price {
+  background: #c75b2a;
+  color: #fffdf8;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+/* Fix Owner Login overlapping brand logo on medium/mobile screens */
+@media (max-width: 1024px) {
+  .owner-portal-nav-link {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hide bulky top marquee promo bar on phone so Hero + Story Bar appear immediately */
+  .promo-viewport {
+    display: none !important;
+  }
+
+  /* Instagram-Style Story Ring Bar right under sticky navbar */
+  .insta-story-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px 10px;
+    background: #fffdf8;
+    border-bottom: 1px solid #eee5d8;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .insta-story-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: #221c17;
+    font-size: 11px;
+    font-weight: 700;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .insta-ring {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: linear-gradient(45deg, #c75b2a, #e9a342, #2f5d50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .insta-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #fffdf8;
+  }
+  .insta-ring strong {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #221c17;
+    color: #fffdf8;
+    border: 2px solid #fffdf8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1.05;
+  }
+  .insta-ring--offer strong { background: #c75b2a; }
+  .insta-ring--star strong { background: #2f5d50; }
+  .insta-ring--host strong { background: #3b2d22; }
+  .insta-ring small { font-size: 8.5px; font-weight: 700; }
+
+  /* Zero Long Reading on Mobile: Hide 6-line story paragraph, keep punchy quote + popup CTA */
+  #storyP1,
+  #storyP2 {
+    display: none !important;
+  }
+  .story-band {
+    padding: 28px 16px !important;
+  }
+
+  /* Smooth Instagram-like Horizontal Snap on Room Reels, Gallery & Reviews */
+  .rooms-shorts-track {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+  .short-card {
+    scroll-snap-align: center;
+    min-width: 248px !important;
+    width: 248px !important;
+  }
+
+  /* Fix #community Phone Mockup & Cartoon Splatter Right-Edge Cutoff on 375px iPhone SE */
+  .community-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 20px !important;
+  }
+  .online-hub-col,
+  .smiles-col {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  .phone-halo-wrap {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  .phone-frame {
+    width: min(295px, calc(100vw - 36px)) !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+  .splatter-stage,
+  .splatter-viewport {
+    display: none !important;
+  }
+}

@@ -61,27 +61,27 @@
       {
         imgUrl: CUSTOM_SECTION_IMGS.valleyCottage,
         caption: 'Molatey Tea Garden · Tabakoshi–Mirik, Darjeeling',
-        subtitle: 'Wake up to quiet mountain slopes, pine breeze & tea-garden warmth (demo preview visual)'
+        subtitle: 'Wake up to quiet mountain slopes, pine breeze & tea-garden warmth'
       },
       {
         imgUrl: CUSTOM_SECTION_IMGS.mistyCottages,
         caption: 'Misty Hill Mornings · Clouds Over the Valley',
-        subtitle: 'Slow peaceful mornings surrounded by Darjeeling mist near Mirik & Tabakoshi (demo preview visual)'
+        subtitle: 'Slow peaceful mornings surrounded by Darjeeling mist near Mirik & Tabakoshi'
       },
       {
         imgUrl: CUSTOM_SECTION_IMGS.woodenLoft,
         caption: '4 Bedrooms · 3 Bathrooms · Max 9 Guests',
-        subtitle: 'Warm cozy rooms with geyser, Wi-Fi, 4-wheeler parking & night valley views (demo preview visual)'
+        subtitle: 'Warm cozy rooms with geyser, Wi-Fi, 4-wheeler parking & night valley views'
       },
       {
         imgUrl: CUSTOM_SECTION_IMGS.hilltopStay,
         caption: 'Green Hilltop Escape · Molatey & Dhajea Belt',
-        subtitle: 'Lush green hills, local trails & authentic mountain hospitality from the host family (demo preview visual)'
+        subtitle: 'Lush green hills, local trails & authentic mountain hospitality from the host family'
       },
       {
         imgUrl: CUSTOM_SECTION_IMGS.pineLodge,
         caption: 'Direct Host Stay · From ₹1,300 + taxes / person',
-        subtitle: 'Book directly with Gyalsang Homestay on WhatsApp with zero middleman fees (demo preview visual)'
+        subtitle: 'Book directly with Gyalsang Homestay on WhatsApp with zero middleman fees'
       }
     ]
   };
@@ -718,6 +718,13 @@
   }
 
   function updateLiveOfferRibbon() {
+    const heroPriceEl = document.getElementById('heroInstantPrice');
+    if (heroPriceEl) {
+      const hp = getLiveOwnerPricing();
+      heroPriceEl.textContent = hp.hasDiscount
+        ? `₹${hp.offerPrice.toLocaleString('en-IN')}/person · ${hp.percent}% OFF`
+        : `From ₹${hp.offerPrice.toLocaleString('en-IN')}/person`;
+    }
     const ribbon = document.getElementById('liveOfferRibbon');
     if (!ribbon) return;
     const p = getLiveOwnerPricing();
