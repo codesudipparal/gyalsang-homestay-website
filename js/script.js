@@ -17,8 +17,8 @@
     brandLine1: 'GYALSANG',
     brandLine2: 'HOMESTAY',
     logoUrl: '',
-    phoneDisplay: '+91 79802 21602',
-    phoneDigits: '917980221602'
+    phoneDisplay: '+91 99073 16209',
+    phoneDigits: '919907316209'
   };
 
   const HOMESTAY_BAR_CONFIG = {
@@ -180,7 +180,7 @@
   document.getElementById('drawerBrandTitle').textContent = `${HOMESTAY_NAV_CONFIG.brandLine1} ${HOMESTAY_NAV_CONFIG.brandLine2}`;
   document.getElementById('modalPhoneText').textContent = HOMESTAY_NAV_CONFIG.phoneDisplay;
   document.getElementById('modalCallLink').href = `tel:+${HOMESTAY_NAV_CONFIG.phoneDigits}`;
-  document.getElementById('modalWaLink').href = 'https://wa.me/919332906431';
+  document.getElementById('modalWaLink').href = 'https://wa.me/919907316209';
 
   window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 24); }, { passive: true });
 
@@ -1457,6 +1457,6 @@
     const val = document.getElementById('footerContactInput').value.trim();
     if (!val) return;
     document.getElementById('footerContactInput').value = '';
-    showToast(`Request noted for ${val}! You can also WhatsApp +91 79802 21602 directly.`);
+    showToast(`Request noted for ${val}! You can also WhatsApp +91 99073 16209 directly.`);
   });
 })();
