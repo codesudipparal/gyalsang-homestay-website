@@ -1586,10 +1586,14 @@
     roomsShortsTrack.addEventListener('touchend', resumeReelsLater, { passive: true });
     roomsShortsTrack.addEventListener('mouseleave', resumeReelsLater);
 
-    function stepCircularReels() {
+    let lastReelTs = performance.now();
+    function stepCircularReels(now) {
+      const dt = Math.min(48, now - lastReelTs);
+      lastReelTs = now;
       if (!reelPaused && roomsShortsTrack.scrollWidth > roomsShortsTrack.clientWidth) {
         const halfWidth = roomsShortsTrack.scrollWidth / 2;
-        roomsShortsTrack.scrollLeft += 0.55;
+        // 34px/sec delta-time normalized -> identical silky butter speed on 60Hz, 90Hz & 120Hz!
+        roomsShortsTrack.scrollLeft += (34 * dt) / 1000;
         if (roomsShortsTrack.scrollLeft >= halfWidth) {
           roomsShortsTrack.scrollLeft -= halfWidth;
         }
@@ -1598,5 +1602,71 @@
     }
     requestAnimationFrame(stepCircularReels);
   }
+
+
+  /* ==================== V15 ELASTIC RUBBER-BAND OVERSCROLL EFFECT (TOP & BOTTOM) ==================== */
+  (function initRubberBandEffect() {
+    const targets = Array.from(document.querySelectorAll('body > section, body > footer, body > .brush-section-divider, body > .insta-story-bar'));
+    if (!targets.length) return;
+    targets.forEach((el) => el.classList.add('rubber-target'));
+
+    let pullOffset = 0;
+    let touchStartY = 0;
+    let isPulling = false;
+    let wheelTimer = null;
+    const MAX_PULL = 48;
+
+    function applyRubber(px, withSpring) {
+      const clamped = Math.max(-MAX_PULL, Math.min(MAX_PULL, px));
+      targets.forEach((el) => {
+        el.classList.toggle('rubber-snap', !!withSpring);
+        el.style.transform = clamped === 0 ? '' : `translate3d(0, ${clamped.toFixed(1)}px, 0)`;
+      });
+    }
+
+    function releaseRubber() {
+      if (pullOffset !== 0) {
+        pullOffset = 0;
+        applyRubber(0, true);
+      }
+      isPulling = false;
+    }
+
+    // Mobile Touch Rubber-Band at Top & Bottom
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length !== 1) return;
+      const dy = e.touches[0].clientY - touchStartY;
+      const atTop = window.scrollY <= 1;
+      const atBottom = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 2);
+      if ((atTop && dy > 0) || (atBottom && dy < 0)) {
+        isPulling = true;
+        const sign = dy > 0 ? 1 : -1;
+        pullOffset = sign * Math.min(MAX_PULL, Math.pow(Math.abs(dy), 0.72));
+        applyRubber(pullOffset, false);
+      } else if (isPulling) {
+        releaseRubber();
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', releaseRubber, { passive: true });
+    window.addEventListener('touchcancel', releaseRubber, { passive: true });
+
+    // Desktop Wheel / Trackpad Rubber-Band Bounce at Top & Bottom
+    window.addEventListener('wheel', (e) => {
+      const atTop = window.scrollY <= 1 && e.deltaY < 0;
+      const atBottom = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 2) && e.deltaY > 0;
+      if (atTop || atBottom) {
+        const push = atTop ? Math.min(28, Math.abs(e.deltaY) * 0.18) : -Math.min(28, Math.abs(e.deltaY) * 0.18);
+        pullOffset = Math.max(-MAX_PULL, Math.min(MAX_PULL, pullOffset * 0.65 + push));
+        applyRubber(pullOffset, false);
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(releaseRubber, 140);
+      }
+    }, { passive: true });
+  })();
 
 })();

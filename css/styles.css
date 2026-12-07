@@ -3930,3 +3930,45 @@ html, body {
 .insta-ring {
   background: linear-gradient(45deg, #c75b2a 0%, #d98a4e 50%, #2f5d50 100%) !important;
 }
+
+/* ==================== V15 60Hz-120Hz SILKY SMOOTH GPU & RUBBER-BAND SPRING PHYSICS ==================== */
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  overscroll-behavior-y: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* GPU-accelerated compositor hints for locked 60/90/120fps motion */
+.rooms-shorts-track,
+.short-card,
+.hero-stage .slide,
+.host-guide-modal,
+.booking-modal-dialog {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* Smooth micro-spring tap feedback on interactive cards & buttons */
+.brush-btn,
+.short-card,
+.cal-day,
+.msb-btn,
+.insta-story-item {
+  transition: transform 0.24s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.18s ease, background-color 0.18s ease !important;
+}
+.brush-btn:active,
+.msb-btn:active,
+.insta-story-item:active {
+  transform: scale(0.95) !important;
+}
+/* Rubber-band spring snap-back animation class */
+.rubber-target {
+  will-change: transform;
+}
+.rubber-snap {
+  transition: transform 0.52s cubic-bezier(0.22, 1.32, 0.36, 1) !important;
+}
