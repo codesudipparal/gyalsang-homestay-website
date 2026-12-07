@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Login &amp; Live Control — Gyalsang Homestay</title>
+  <link rel="stylesheet" href="css/owner.css" />
+</head>
+<body>
+  <header class="owner-topbar">
+    <div class="topbar-brand">
+      <span>GYALSANG HOMESTAY</span>
+      <span class="topbar-badge">OWNER PORTAL</span>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" class="btn btn-outline btn-sm">&larr; View Live Website</a>
+      <button type="button" id="logoutBtn" class="btn btn-accent btn-sm hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- LOGIN VIEW -->
+    <section id="loginSection" class="login-shell" aria-label="Owner Login">
+      <div class="login-eyebrow">Property Owner Control</div>
+      <h1>Sign in to Manage Homestay</h1>
+      <p>Update booked calendar dates, room tariff, and automatic direct-booking discounts in seconds.</p>
+
+      <div id="loginError" class="error-msg">Invalid Owner ID or PIN. Please try again.</div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="ownerId">Owner ID / Username</label>
+          <input type="text" id="ownerId" placeholder="e.g. owner" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="ownerPin">4-Digit PIN / Password</label>
+          <input type="password" id="ownerPin" placeholder="Enter PIN" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login to Owner Panel &rarr;</button>
+      </form>
+
+      <div class="demo-hint">
+        <strong>Demo Credentials:</strong> ID: <code>owner</code> &nbsp;|&nbsp; PIN: <code>1234</code><br />
+        Changes sync immediately with <strong>index.html</strong> (and with your Node.js + Supabase backend when connected).
+      </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardSection" class="hidden" aria-label="Owner Dashboard">
+      <div class="dash-header">
+        <div>
+          <h1>Live Property Control Panel</h1>
+          <div class="dash-sub" id="lastSyncText">Synced with Live Website (Local Demo Mode)</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="index.html#rooms" target="_blank" class="btn btn-ghost btn-sm">Preview Tariff &amp; Discount &nearr;</a>
+          <a href="index.html#booking" target="_blank" class="btn btn-primary btn-sm">Preview Live Calendar &nearr;</a>
+        </div>
+      </div>
+
+      <!-- SUMMARY STATS -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Current Selling Price</div>
+          <div class="stat-val sage" id="statOfferPrice">₹1,300</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Auto Discount</div>
+          <div class="stat-val accent" id="statDiscountPct">19% OFF</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Booked Dates (Dec)</div>
+          <div class="stat-val danger" id="statBookedCount">6</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Guest Inquiries</div>
+          <div class="stat-val" id="statInquiryCount">0</div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="calendarTab">1. Booked Dates Calendar</button>
+        <button type="button" class="tab-btn" data-tab="pricingTab">2. Price &amp; Auto-Discount</button>
+        <button type="button" class="tab-btn" data-tab="inquiriesTab">3. Guest Inquiries</button>
+      </div>
+
+      <!-- TAB 1: CALENDAR -->
+      <div id="calendarTab" class="tab-pane">
+        <div class="panel-grid">
+          <div class="card">
+            <h2>December 2026 — Availability Control</h2>
+            <p class="card-desc">Tap any date to select it, or double-tap to quickly cycle Open &rarr; Limited &rarr; Full (Booked).</p>
+            <div class="cal-weekdays">
+              <div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div>
+            </div>
+            <div id="ownerCalGrid" class="cal-grid"></div>
+            <div class="legend-row">
+              <span><span class="legend-dot" style="background:#2f5d50;"></span>OPEN (4 Rooms)</span>
+              <span><span class="legend-dot" style="background:#b37316;"></span>LIMITED (1–2 Left)</span>
+              <span><span class="legend-dot" style="background:#b43c32;"></span>FULL (Booked)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 id="selectedDayTitle">Edit 7 Dec 2026</h2>
+            <p class="card-desc">Set status and optional guest note, then click Save to publish live.</p>
+
+            <div class="field">
+              <label for="dayStatusSelect">Date Status</label>
+              <select id="dayStatusSelect">
+                <option value="open">OPEN (4 Rooms Available)</option>
+                <option value="limited">LIMITED (1–2 Rooms Left)</option>
+                <option value="booked">FULL (All Rooms Booked)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dayGuestName">Guest Name (Optional — Owner Only)</label>
+              <input type="text" id="dayGuestName" placeholder="e.g. Subham Roy (Family)" />
+            </div>
+
+            <div class="field">
+              <label for="dayBookingNote">Booking Note (Optional — Owner Only)</label>
+              <input type="text" id="dayBookingNote" placeholder="e.g. Advance paid via UPI" />
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="saveDayBtn" class="btn btn-primary" style="flex:1;">Save &amp; Publish Live</button>
+              <button type="button" id="resetCalBtn" class="btn btn-ghost">Reset Demo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PRICING & AUTO DISCOUNT -->
+      <div id="pricingTab" class="tab-pane hidden">
+        <div class="panel-grid">
+          <div class="card">
+            <h2>Room Tariff &amp; Automatic Discount</h2>
+            <p class="card-desc">Enter the Original Price and your Offer/Selling Price. The website automatically calculates the Discount % badge and guest savings.</p>
+
+            <div class="field">
+              <label for="origPriceInput">Original / Regular Price (₹ per person / night)</label>
+              <input type="number" id="origPriceInput" min="100" step="50" value="1600" />
+            </div>
+
+            <div class="field">
+              <label for="offerPriceInput">Current Offer / Selling Price (₹ per person / night)</label>
+              <input type="number" id="offerPriceInput" min="100" step="50" value="1300" />
+            </div>
+
+            <div>
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Or Apply Quick Auto-Discount %</label>
+              <div class="quick-disc-row">
+                <button type="button" class="chip-btn" data-disc="0">No Discount (0%)</button>
+                <button type="button" class="chip-btn" data-disc="10">10% OFF</button>
+                <button type="button" class="chip-btn" data-disc="15">15% OFF</button>
+                <button type="button" class="chip-btn" data-disc="20">20% OFF</button>
+                <button type="button" class="chip-btn" data-disc="25">25% OFF</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="offerLabelInput">Seasonal Offer Ribbon Text</label>
+              <input type="text" id="offerLabelInput" placeholder="e.g. Direct Host Booking Offer" />
+            </div>
+
+            <button type="button" id="savePricingBtn" class="btn btn-accent" style="width:100%;">Publish New Price &amp; Auto-Discount Live</button>
+          </div>
+
+          <div class="card">
+            <h2>Live Guest View Preview</h2>
+            <p class="card-desc">This is how guests will see your tariff and auto-discount on the live website:</p>
+
+            <div class="discount-preview">
+              <div id="previewBadge" class="preview-badge">19% OFF · DIRECT HOST OFFER</div>
+              <div class="preview-price-row">
+                <span id="previewOrig" class="preview-orig">₹1,600</span>
+                <span id="previewOffer" class="preview-offer">₹1,300</span>
+                <span style="font-size:13px;color:#d6cdc3;">/ person + taxes</span>
+              </div>
+              <div id="previewSave" class="preview-save">Guest saves ₹300 per person · ₹1,200 saved on 2 guests × 2 nights</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: INQUIRIES -->
+      <div id="inquiriesTab" class="tab-pane hidden">
+        <div class="card">
+          <h2>Incoming Guest Booking Inquiries</h2>
+          <p class="card-desc">Whenever a guest clicks "Send Inquiry on WhatsApp" on the website, their request is logged here so you can block the date in 1 click.</p>
+          <div id="inquiriesList" class="inquiry-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/owner.js"></script>
+</body>
+</html>
