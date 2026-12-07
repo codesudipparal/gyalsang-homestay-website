@@ -104,7 +104,10 @@
       return getStateSync();
     }
     try {
-      const res = await fetch(`${API_BASE_URL}/api/public/${PROPERTY_SLUG}`);
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+      const res = await fetch(`${API_BASE_URL}/api/public/${PROPERTY_SLUG}`, ctrl ? { signal: ctrl.signal } : {});
+      if (timer) clearTimeout(timer);
       if (!res.ok) throw new Error('API unavailable');
       const data = await res.json();
       return saveStateSync({
