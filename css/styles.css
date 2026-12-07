@@ -3762,3 +3762,22 @@ html, body {
   padding-top: 8px;
   border-top: 1px dashed #dfd5c5;
 }
+
+/* Sticky Navbar & Mobile Bottom Bar Share/Save Button */
+.share-nav-btn {
+  color: #2f5d50 !important;
+  border: 1px solid #dfd5c5 !important;
+  background: #faf5ec !important;
+}
+.share-nav-btn:hover {
+  background: #2f5d50 !important;
+  color: #fffdf8 !important;
+  border-color: #2f5d50 !important;
+}
+.msb-btn--share {
+  flex: 0 0 46px !important;
+  background: #f2ebe0 !important;
+  color: #221c17 !important;
+  border: 1px solid #dfd5c5 !important;
+  padding: 0 !important;
+}

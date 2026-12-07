@@ -1549,12 +1549,11 @@
     });
   }
 
-  const shareStayBtn = document.getElementById('shareStayBtn');
-  if (shareStayBtn) {
-    shareStayBtn.addEventListener('click', async () => {
+  document.querySelectorAll('[data-share-stay]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
       const p = getLiveOwnerPricing();
       const discText = p.hasDiscount ? ` (${p.percent}% Direct Offer)` : '';
-      const shareText = `Gyalsang Homestay — Molatey Tea Garden, Tabakoshi–Mirik (Darjeeling)\n★ 4.8 (120 Google Reviews) · From ₹${p.offerPrice.toLocaleString('en-IN')}/person${discText}\nDirect Host WhatsApp / Call: +91 99073 16209\nWebsite: ${window.location.origin}${window.location.pathname}`;
+      const shareText = `Gyalsang Homestay — Molatey Tea Garden, Tabakoshi–Mirik (Darjeeling)\n★ 4.8 (120 Google Reviews) · From ₹${p.offerPrice.toLocaleString('en-IN')}/person${discText}\nDirect Host WhatsApp / Call: +91 99073 16209\nGoogle Maps: https://maps.google.com/maps?cid=320010816883169143\nWebsite: ${window.location.origin}${window.location.pathname}`;
       if (navigator.share) {
         try {
           await navigator.share({ title: 'Gyalsang Homestay — Darjeeling Hills', text: shareText, url: window.location.href });
@@ -1563,6 +1562,6 @@
       }
       window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
     });
-  }
+  });
 
 })();
