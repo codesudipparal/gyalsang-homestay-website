@@ -3888,3 +3888,45 @@ html, body {
     letter-spacing: 0 !important;
   }
 }
+
+/* ==================== V13 UNIFIED 60-30-10 HIMALAYAN LUXURY COLOR SYSTEM ==================== */
+/* 1. Strict 2-Tone Light Backgrounds (#ffffff Pure White + #f7f3eb Warm Himalayan Linen) */
+.story-band,
+.gallery-band,
+.reviews-band,
+.split-cta-band {
+  background: #f7f3eb !important;
+}
+.route-band,
+.rooms-shorts-band,
+.booking-band {
+  background: #ffffff !important;
+}
+
+/* 2. Strict 2-Action Button System (Terracotta #c75b2a for Booking, Deep Tea-Pine #245946 for WhatsApp/Host) */
+.brush-btn--green {
+  background-color: #245946 !important;
+  color: #fffdf8 !important;
+}
+.brush-btn--brown {
+  background-color: #221c17 !important;
+  color: #fffdf8 !important;
+}
+
+/* 3. Outdoor Sunlight Readability Contrast (WCAG AA on mobile & desktop) */
+.route-sub,
+.framework-text,
+.hg-text,
+.card-desc,
+.footer-news-desc,
+.short-card-subtitle {
+  color: #4a4139;
+}
+.short-card-subtitle {
+  color: rgba(255, 253, 248, 0.92) !important;
+}
+
+/* 4. Refined Himalayan Story Ring Gradient */
+.insta-ring {
+  background: linear-gradient(45deg, #c75b2a 0%, #d98a4e 50%, #2f5d50 100%) !important;
+}
