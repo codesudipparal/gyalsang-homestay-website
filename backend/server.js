@@ -144,7 +144,64 @@ app.post('/api/owner/login', async (req, res) => {
   res.json({ token, propertySlug: prop.slug });
 });
 
-// 4. OWNER: Update Pricing & Auto-Calculate Discount
+// 4. OWNER: Fetch All Guest Inquiries + Private Calendar Notes from Supabase
+app.get('/api/owner/inquiries', requireOwnerAuth, async (req, res) => {
+  const { data: rows, error } = await supabase
+    .from('inquiries')
+    .select('id, guest_name, day_num, month_label, guests_count, nights_count, original_total, discount_percent, final_total, status, created_at')
+    .eq('property_id', req.owner.propertyId)
+    .order('created_at', { ascending: false })
+    .limit(50);
+
+  if (error) return res.status(500).json({ error: 'Could not load inquiries.' });
+
+  const { data: calRows } = await supabase
+    .from('calendar_status')
+    .select('day_num, guest_name, booking_note')
+    .eq('property_id', req.owner.propertyId);
+
+  const bookingNotes = {};
+  (calRows || []).forEach((r) => {
+    if (r.guest_name || r.booking_note) {
+      bookingNotes[String(r.day_num)] = {
+        guestName: r.guest_name || '',
+        note: r.booking_note || ''
+      };
+    }
+  });
+
+  const inquiries = (rows || []).map((r) => ({
+    id: r.id,
+    guestName: r.guest_name,
+    day: r.day_num,
+    monthLabel: r.month_label,
+    guests: r.guests_count,
+    nights: r.nights_count,
+    originalTotal: r.original_total,
+    discountPercent: r.discount_percent,
+    totalEstimate: r.final_total,
+    status: r.status,
+    createdAt: r.created_at
+  }));
+
+  res.json({ inquiries, bookingNotes });
+});
+
+// 5. OWNER: Update Inquiry Status (e.g. Mark CONFIRMED)
+app.patch('/api/owner/inquiries/:id', requireOwnerAuth, async (req, res) => {
+  const { id } = req.params;
+  const { status = 'CONFIRMED' } = req.body;
+  const { error } = await supabase
+    .from('inquiries')
+    .update({ status })
+    .eq('id', id)
+    .eq('property_id', req.owner.propertyId);
+
+  if (error) return res.status(500).json({ error: 'Could not update inquiry status.' });
+  res.json({ success: true, id, status });
+});
+
+// 6. OWNER: Update Pricing & Auto-Calculate Discount
 app.put('/api/owner/pricing', requireOwnerAuth, async (req, res) => {
   const { originalRatePerPerson, offerRatePerPerson, offerLabel } = req.body;
   const disc = calculateDiscount(originalRatePerPerson, offerRatePerPerson);
@@ -163,7 +220,7 @@ app.put('/api/owner/pricing', requireOwnerAuth, async (req, res) => {
   res.json({ success: true, discount: disc });
 });
 
-// 5. OWNER: Update Booked & Limited Dates
+// 7. OWNER: Update Booked & Limited Dates
 app.put('/api/owner/calendar', requireOwnerAuth, async (req, res) => {
   const { bookedDays = [], limitedDays = [], bookingNotes = {}, year = 2026, monthIndex = 11 } = req.body;
   const rows = [];

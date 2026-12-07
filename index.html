@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" />
 </head>
 <body>
 
@@ -93,13 +96,13 @@
           <p class="hero-subtitle" id="heroSubtitle">Wake up to misty hills, warm hosts &amp; pure mountain calm</p>
         </div>
 
-        <form class="hero-search-form" id="heroSearchForm">
-          <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input type="text" class="hero-search-input" id="heroSearchInput" aria-label="Search homestay info" autocomplete="off" />
-          <div class="rolling-placeholder" id="rollingPlaceholder">
-            <div class="rolling-list" id="rollingList"></div>
-          </div>
-        </form>
+        <div class="hero-direct-cta-row">
+          <a href="#booking" class="brush-btn brush-btn--accent" data-nav-link="booking">
+            <span>Check Dates &amp; Tariff</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#rooms" class="brush-btn brush-btn--dark" data-nav-link="rooms">Explore Rooms</a>
+        </div>
 
         <div class="hero-cards" id="heroCards"></div>
 
@@ -139,8 +142,23 @@
           <span id="storyCtaLabel">PLAN YOUR STAY &rarr;</span>
         </a>
       </div>
+          <div class="host-profile-card" aria-label="Meet Your Host">
+        <div class="host-avatar-placeholder" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="host-profile-body">
+          <span class="host-profile-eyebrow">MEET YOUR HOST · DIRECT FAMILY STAY</span>
+          <h3 class="host-profile-title">Hosted Directly by the Gyalsang Homestay Family</h3>
+          <p class="host-profile-desc">
+            When you book directly here, you speak straight with the family hosting you in Molatey Tea Garden — no middlemen, no OTA commission.
+            <span class="host-placeholder-note">Host name, short family introduction &amp; real host photo to be added with owner permission before launch.</span>
+          </p>
+        </div>
+      </div>
     </div>
   </section>
+
+  
   <!-- ==================== SECTION 4: END ==================== -->
 
   <!-- ==================== SECTION 5: START (VERTICAL SCROLL-DRIVEN DRY-BRUSH SNAKE PATH) ==================== -->
@@ -339,14 +357,14 @@
       </div>
 
       <div class="shorts-carousel-wrap">
-        <button class="shorts-nav-btn shorts-nav-prev" id="roomsPrevBtn" type="button" aria-label="Scroll previous room shorts">&#8249;</button>
+        <button class="shorts-nav-btn shorts-nav-prev" id="roomsPrevBtn" type="button" aria-label="Scroll previous room shorts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
         <div class="shorts-track" id="roomsShortsTrack" role="list" aria-label="Room and tariff vertical reel cards"></div>
-        <button class="shorts-nav-btn shorts-nav-next" id="roomsNextBtn" type="button" aria-label="Scroll next room shorts">&#8250;</button>
+        <button class="shorts-nav-btn shorts-nav-next" id="roomsNextBtn" type="button" aria-label="Scroll next room shorts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
 
       <div class="rooms-bottom-bar">
         <div class="rooms-tariff-note">
-          <strong>Note:</strong> Demo preview visuals are currently shown. Replace with real Gyalsang Homestay room photos or MP4 reels in <code>ROOMS_SHORTS_CONFIG</code>. Exact seasonal &amp; meal-plan tariff confirmed directly with the host.
+          <strong>Note:</strong> Demo preview visuals are currently shown. Replace with real Gyalsang Homestay room photos or MP4 reels in <code>room gallery</code>. Exact seasonal &amp; meal-plan tariff confirmed directly with the host.
         </div>
         <button class="brush-btn brush-btn--accent brush-btn--sm" id="roomsAskTariffBtn" type="button">
           CHECK ROOM AVAILABILITY &rarr;
@@ -421,6 +439,35 @@
   </div>
 
   <!-- ==================== SECTION 8: START (REAL CALENDAR + MOVING VISUAL + POPUP BOOKING) ==================== -->
+    <!-- ==================== BEFORE YOU TRAVEL: MOUNTAIN REALITY CHECK ==================== -->
+  <section class="reality-band" id="before-you-travel" aria-labelledby="realityHeading">
+    <div class="reality-container">
+      <div class="reality-head">
+        <span class="reality-eyebrow">HONEST MOUNTAIN EXPECTATIONS</span>
+        <h2 id="realityHeading">Before You Travel — Mountain Reality Check</h2>
+        <p>Clear, honest hill-travel details upfront so you arrive prepared and enjoy a stress-free stay.</p>
+      </div>
+      <div class="reality-grid">
+        <div class="reality-card">
+          <h3>Road &amp; Car Access</h3>
+          <p>Located in Molatey Tea Garden near Tabakoshi–Mirik. Confirm exact last-mile road condition and small car / SUV parking access with the host before departure.</p>
+        </div>
+        <div class="reality-card">
+          <h3>Mobile Network &amp; Wi-Fi</h3>
+          <p>Mountain signal varies by carrier and weather. Please confirm current Jio / Airtel network strength and Wi-Fi availability directly with the host if you plan to work remotely.</p>
+        </div>
+        <div class="reality-card">
+          <h3>Hot Water, Heater &amp; Power</h3>
+          <p>Hill evenings can turn chilly. Confirm geyser timings, room heater availability (and extra charges if any), and inverter power backup with the host prior to arrival.</p>
+        </div>
+        <div class="reality-card">
+          <h3>ID, Pets &amp; House Rules</h3>
+          <p>Check-in: 12:00 PM · Check-out: 10:00–11:00 AM. Valid outstation government ID required for all guests. Local ID &amp; Pets are not allowed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="booking-band" id="booking">
     <div class="booking-container">
       <div class="booking-grid">
@@ -474,8 +521,12 @@
         <div class="real-cal-card">
           <div class="real-cal-header">
             <div class="real-cal-month-row">
-              <span class="real-cal-month">December 2026</span>
-              <span class="real-cal-sub">Live Availability (Demo)</span>
+              <div class="cal-nav-group">
+                <button type="button" class="cal-nav-btn" id="calPrevMonthBtn" aria-label="Previous month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <span class="real-cal-month" id="calMonthTitle">December 2026</span>
+                <button type="button" class="cal-nav-btn" id="calNextMonthBtn" aria-label="Next month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+              <span class="real-cal-sub">Live Availability · Next 6 Months</span>
             </div>
             <div class="real-cal-dows">
               <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
@@ -496,13 +547,31 @@
           </div>
         </div>
       </div>
+          <div class="upi-policy-card" aria-label="Direct Booking Advance and Cancellation Policy">
+        <div class="upi-policy-col">
+          <span class="upi-eyebrow">DIRECT ADVANCE PAYMENT (UPI)</span>
+          <h3>Pay Directly to the Host — 0% Commission</h3>
+          <p>Once the host confirms your dates on WhatsApp, confirm your booking by paying the advance directly to the host's verified UPI ID or QR.</p>
+          <div class="upi-box">
+            <strong>Verified Host UPI ID:</strong> <span>[To be added after owner confirmation]</span>
+          </div>
+        </div>
+        <div class="upi-policy-col">
+          <span class="upi-eyebrow">CLEAR CANCELLATION POLICY</span>
+          <h3>Transparent Advance &amp; Refund Terms</h3>
+          <ul class="policy-list">
+            <li>Advance percentage &amp; check-in balance terms: <em>Confirm with host on WhatsApp</em>.</li>
+            <li>Date reschedule &amp; cancellation refund window: <em>Confirm exact policy before paying advance</em>.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Popup Booking Page Modal (Opens when clicking Book Icon CTA or Calendar Date Action) -->
   <!-- Room Shorts Vertical Video/Preview Modal -->
   <div class="short-modal-dialog" id="roomShortModal" role="dialog" aria-modal="true" aria-labelledby="shortModalTitle">
-    <button class="short-modal-nav short-modal-prev" id="shortPrevBtn" type="button" aria-label="Previous room short">&#8249;</button>
+    <button class="short-modal-nav short-modal-prev" id="shortPrevBtn" type="button" aria-label="Previous room short"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
     <div class="short-player-shell">
       <div class="short-progress-bar" aria-hidden="true"><span id="shortProgressFill"></span></div>
       <button class="short-close-btn" id="closeShortModalBtn" type="button" aria-label="Close room short">&times;</button>
@@ -518,7 +587,7 @@
         </div>
       </div>
     </div>
-    <button class="short-modal-nav short-modal-next" id="shortNextBtn" type="button" aria-label="Next room short">&#8250;</button>
+    <button class="short-modal-nav short-modal-next" id="shortNextBtn" type="button" aria-label="Next room short"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
 
   <div class="booking-modal-dialog" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
@@ -565,6 +634,30 @@
           <option value="917980221602">Google Maps: +91 79802 21602</option>
           <option value="919332906431">Instagram: +91 93329 06431</option>
         </select>
+      </div>
+      <div class="calc-field">
+        <label for="mealPlanSelect">Meal Plan</label>
+        <select id="mealPlanSelect" class="calc-select">
+          <option value="room_only">Room Only (Base Tariff)</option>
+          <option value="all_meals" selected>Stay + 4-Time Home-Cooked Meals (Confirm rate with host)</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label for="childCountSelect">Children (Under 8 yrs)</label>
+        <select id="childCountSelect" class="calc-select">
+          <option value="0" selected>0 Children</option>
+          <option value="1">1 Child (Confirm child policy with host)</option>
+          <option value="2">2 Children (Confirm child policy with host)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="addons-box">
+      <div class="addons-title">Optional Hill Travel Add-ons (Sent in WhatsApp Inquiry)</div>
+      <div class="addons-grid">
+        <label class="addon-check"><input type="checkbox" id="addonCab" value="NJP / Bagdogra Pickup Cab" /><span>NJP / Bagdogra Pickup Cab</span></label>
+        <label class="addon-check"><input type="checkbox" id="addonSightseeing" value="Local Sightseeing (Mirik / Simana)" /><span>Local Sightseeing (Mirik / Simana)</span></label>
+        <label class="addon-check"><input type="checkbox" id="addonBbq" value="Evening BBQ / Bonfire" /><span>Evening BBQ / Bonfire</span></label>
       </div>
     </div>
 
@@ -948,7 +1041,7 @@
           </div>
           <div class="footer-contact-row" style="font-size:11px;color:#9c948b;">
             <span>ℹ</span>
-            <span>Managed by a private host (owner name to be confirmed directly before live launch).</span>
+            <span>Direct family-hosted mountain homestay in Molatey Tea Garden, Tabakoshi–Mirik.</span>
           </div>
         </div>
       </div>

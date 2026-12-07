@@ -242,6 +242,7 @@
     rollingList.appendChild(item);
   });
   const heroSearchInput = document.getElementById('heroSearchInput');
+  if (heroSearchInput) {
   const rollingPlaceholder = document.getElementById('rollingPlaceholder');
   let rollIdx = 0;
   setInterval(() => {
@@ -339,6 +340,8 @@
   document.getElementById('heroNext').addEventListener('click', () => { goHero(hIdx + 1); startHeroAuto(); });
   document.getElementById('heroPrev').addEventListener('click', () => { goHero(hIdx <= 0 ? hTotal - 1 : hIdx - 1); startHeroAuto(); });
   startHeroAuto();
+
+  }
 
   /* ==================== SECTION 4: OUR STORY LOGIC ==================== */
   document.getElementById('storyHeading').innerHTML = HOMESTAY_STORY_CONFIG.headingHtml;
@@ -607,49 +610,64 @@
   renderCorridor('south_plains');
 
 
+
+  // Auto-close other dropdowns when one opens
+  document.querySelectorAll('.nav-dropdown, .dropdown').forEach((dd) => {
+    dd.addEventListener('click', (ev) => {
+      document.querySelectorAll('.nav-dropdown.open, .dropdown.open').forEach((other) => {
+        if (other !== dd) other.classList.remove('open');
+      });
+    });
+  });
+  document.addEventListener('click', (ev) => {
+    if (!ev.target.closest('.nav-dropdown, .dropdown')) {
+      document.querySelectorAll('.nav-dropdown.open, .dropdown.open').forEach((other) => other.classList.remove('open'));
+    }
+  });
+
   /* ==================== SECTION 6: ROOMS & TARIFF (SHORTS CARDS + REEL MODAL) ==================== */
   /* Replace demo image / add real MP4 URL in videoUrl when owner shares room videos */
   const ROOMS_SHORTS_CONFIG = [
     {
-      badge: "DEMO REEL · 01",
+      badge: "REAL ROOM PHOTOS COMING SOON",
       title: "Valley View Stay",
-      subtitle: "Quiet mountain surroundings & fresh morning tea views (demo visual — replace with real room photo).",
+      subtitle: "Quiet mountain surroundings & fresh morning tea views.",
       tariff: "From ₹1,300 + taxes / person",
       meta: "4 Bedrooms total · Max 9 Guests · Check-in 12:00 PM",
       image: CUSTOM_SECTION_IMGS.valleyCottage,
       videoUrl: ""
     },
     {
-      badge: "DEMO REEL · 02",
+      badge: "REAL ROOM PHOTOS COMING SOON",
       title: "Misty Hill Escape",
-      subtitle: "Slow mornings in the clouds near Molatey Tea Garden & Tabakoshi valley (demo visual).",
+      subtitle: "Slow mornings in the clouds near Molatey Tea Garden & Tabakoshi valley.",
       tariff: "From ₹1,300 + taxes / person",
       meta: "Couple Friendly · Confirm meal plan & room availability on WhatsApp",
       image: CUSTOM_SECTION_IMGS.mistyCottages,
       videoUrl: ""
     },
     {
-      badge: "DEMO REEL · 03",
+      badge: "REAL ROOM PHOTOS COMING SOON",
       title: "Cozy Wooden Corner",
-      subtitle: "Warm evening lighting and peaceful hill-night ambiance inside your stay (demo visual).",
+      subtitle: "Warm evening lighting and peaceful hill-night ambiance inside your stay.",
       tariff: "From ₹1,300 + taxes / person",
       meta: "3 Bathrooms total · Check-out 10:00–11:00 AM",
       image: CUSTOM_SECTION_IMGS.woodenLoft,
       videoUrl: ""
     },
     {
-      badge: "DEMO REEL · 04",
+      badge: "REAL ROOM PHOTOS COMING SOON",
       title: "Green Hilltop Panorama",
-      subtitle: "Lush tea slopes and forest canopy views right around Molatey & Dhajea (demo visual).",
+      subtitle: "Lush tea slopes and forest canopy views right around Molatey & Dhajea.",
       tariff: "From ₹1,300 + taxes / person",
       meta: "Direct host booking · No middleman commission",
       image: CUSTOM_SECTION_IMGS.hilltopStay,
       videoUrl: ""
     },
     {
-      badge: "DEMO REEL · 05",
+      badge: "REAL ROOM PHOTOS COMING SOON",
       title: "Pine Ridge Retreat",
-      subtitle: "Crisp mountain air, tall pines, and family-friendly group stays up to 9 guests (demo visual).",
+      subtitle: "Crisp mountain air, tall pines, and family-friendly group stays up to 9 guests.",
       tariff: "From ₹1,300 + taxes / person",
       meta: "Local ID & Pets not allowed · Ask host for seasonal group rates",
       image: CUSTOM_SECTION_IMGS.pineLodge,
@@ -723,7 +741,7 @@
         <img src="${item.image}" alt="${item.title}" class="short-card-img" loading="lazy" />
         <div class="short-card-top">
           <span class="short-pill">${item.badge}</span>
-          <span class="short-play-badge" aria-hidden="true">&#9654;</span>
+          <span class="short-play-badge" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg></span>
         </div>
         <div class="short-card-body">
           <h3 class="short-card-title">${item.title}</h3>
@@ -1013,7 +1031,17 @@
     const p = getLiveOwnerPricing();
     const finalTotal = p.offerPrice * guests * nights;
     const discNote = p.hasDiscount ? ` (${p.percent}% Direct Offer applied, saved ₹${(p.savings * guests * nights).toLocaleString('en-IN')})` : '';
-    return `Namaste ${GYALSANG_HOMESTAY.name}! I am ${name}. I would like to check availability for ${guests} guest(s) for ${nights} night(s) starting ${selectedDay} ${HOMESTAY_BOOKING_CONFIG.monthLabel} (Check-in 12:00 PM). Estimated tariff: ₹${finalTotal.toLocaleString('en-IN')} + taxes${discNote}. Please confirm availability.`;
+    const mealEl = document.getElementById('mealPlanSelect');
+    const childEl = document.getElementById('childCountSelect');
+    const mealText = mealEl && mealEl.value === 'all_meals' ? 'Stay + 4-Time Home-Cooked Meals' : 'Room Only';
+    const childCount = childEl ? Number(childEl.value) : 0;
+    const childText = childCount > 0 ? `, ${childCount} child(ren) under 8` : '';
+    const addons = ['addonCab', 'addonSightseeing', 'addonBbq']
+      .map((id) => document.getElementById(id))
+      .filter((el) => el && el.checked)
+      .map((el) => el.value);
+    const addonText = addons.length ? ` | Requested Add-ons: ${addons.join(', ')}` : '';
+    return `Namaste ${GYALSANG_HOMESTAY.name}! I am ${name}. I would like to check availability for ${guests} adult(s)${childText} for ${nights} night(s) starting ${selectedDay} ${HOMESTAY_BOOKING_CONFIG.monthLabel} (Check-in 12:00 PM). Plan: ${mealText}. Estimated base tariff: ₹${finalTotal.toLocaleString('en-IN')} + taxes${discNote}${addonText}. Please confirm availability & final total.`;
   }
 
   function updateBookingEstimate() {
@@ -1053,10 +1081,43 @@
     bookingModal.classList.add('open');
   }
 
+  const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const todayDate = new Date();
+  todayDate.setHours(0, 0, 0, 0);
+  let activeYear = todayDate.getFullYear();
+  let activeMonth = todayDate.getMonth();
+  let monthOffset = 0;
+  const MAX_MONTH_OFFSET = 5; // Current month + next 5 months (6 months total)
+
+  function syncActiveMonthMeta() {
+    const dt = new Date(todayDate.getFullYear(), todayDate.getMonth() + monthOffset, 1);
+    activeYear = dt.getFullYear();
+    activeMonth = dt.getMonth();
+    const jsDow = dt.getDay(); // 0=Sun..6=Sat
+    HOMESTAY_BOOKING_CONFIG.year = activeYear;
+    HOMESTAY_BOOKING_CONFIG.monthIndex = activeMonth;
+    HOMESTAY_BOOKING_CONFIG.monthLabel = `${SHORT_MONTHS[activeMonth]} ${activeYear}`;
+    HOMESTAY_BOOKING_CONFIG.firstDayOffsetMon = (jsDow + 6) % 7;
+    HOMESTAY_BOOKING_CONFIG.daysInMonth = new Date(activeYear, activeMonth + 1, 0).getDate();
+    const titleEl = document.getElementById('calMonthTitle');
+    if (titleEl) titleEl.textContent = `${MONTH_NAMES[activeMonth]} ${activeYear}`;
+    const prevBtn = document.getElementById('calPrevMonthBtn');
+    const nextBtn = document.getElementById('calNextMonthBtn');
+    if (prevBtn) prevBtn.disabled = monthOffset <= 0;
+    if (nextBtn) nextBtn.disabled = monthOffset >= MAX_MONTH_OFFSET;
+  }
+
+  function isPastDay(d) {
+    const cellDate = new Date(activeYear, activeMonth, d);
+    cellDate.setHours(0, 0, 0, 0);
+    return cellDate < todayDate;
+  }
+
   function selectCalendarDay(d) {
     selectedDay = d;
     calGrid.querySelectorAll('.cal-day').forEach((el) => el.classList.toggle('active', Number(el.dataset.day) === d));
-    document.getElementById('calSelectedDate').textContent = `${ordinal(d)} December, 12:00 PM Check-in`;
+    document.getElementById('calSelectedDate').textContent = `${ordinal(d)} ${MONTH_NAMES[activeMonth]} ${activeYear}, 12:00 PM Check-in`;
     let pill = '4 ROOMS OPEN (DEMO)';
     let stText = 'Gyalsang Homestay · Instant WhatsApp Booking';
     if (HOMESTAY_BOOKING_CONFIG.demoBooked.has(d)) {
@@ -1073,6 +1134,10 @@
 
   function renderLiveCalendar() {
     syncBookedSetsFromStore();
+    syncActiveMonthMeta();
+    if (selectedDay > HOMESTAY_BOOKING_CONFIG.daysInMonth || isPastDay(selectedDay)) {
+      selectedDay = monthOffset === 0 ? todayDate.getDate() : 1;
+    }
     calGrid.innerHTML = '';
     for (let b = 0; b < HOMESTAY_BOOKING_CONFIG.firstDayOffsetMon; b++) {
       calGrid.appendChild(document.createElement('div'));
@@ -1082,15 +1147,29 @@
       btn.type = 'button';
       btn.className = 'cal-day';
       btn.dataset.day = d;
+      const past = isPastDay(d);
       let tag = 'OPEN';
-      if (HOMESTAY_BOOKING_CONFIG.demoBooked.has(d)) { btn.classList.add('status-booked'); tag = 'FULL'; }
-      else if (HOMESTAY_BOOKING_CONFIG.demoLimited.has(d)) { btn.classList.add('status-limited'); tag = '1-2'; }
+      if (past) {
+        btn.classList.add('status-past');
+        btn.disabled = true;
+        tag = 'PAST';
+      } else if (monthOffset === 0 && HOMESTAY_BOOKING_CONFIG.demoBooked.has(d)) {
+        btn.classList.add('status-booked');
+        tag = 'FULL';
+      } else if (monthOffset === 0 && HOMESTAY_BOOKING_CONFIG.demoLimited.has(d)) {
+        btn.classList.add('status-limited');
+        tag = '1-2';
+      }
       btn.innerHTML = `<span class="cal-day-num">${d}</span><span class="cal-day-tag">${tag}</span>`;
-      btn.addEventListener('click', () => selectCalendarDay(d));
+      if (!past) btn.addEventListener('click', () => selectCalendarDay(d));
       calGrid.appendChild(btn);
     }
     selectCalendarDay(selectedDay);
   }
+  const calPrevMonthBtn = document.getElementById('calPrevMonthBtn');
+  const calNextMonthBtn = document.getElementById('calNextMonthBtn');
+  if (calPrevMonthBtn) calPrevMonthBtn.addEventListener('click', () => { if (monthOffset > 0) { monthOffset--; renderLiveCalendar(); } });
+  if (calNextMonthBtn) calNextMonthBtn.addEventListener('click', () => { if (monthOffset < MAX_MONTH_OFFSET) { monthOffset++; renderLiveCalendar(); } });
   renderLiveCalendar();
 
   const waDirectLinkEl = document.getElementById('waDirectLink');
@@ -1127,7 +1206,7 @@
   document.getElementById('calOpenPopupBtn').addEventListener('click', openBookingPopup);
   document.getElementById('closeBookingModalBtn').addEventListener('click', closeOverlays);
 
-  [guestNameEl, guestCountEl, nightCountEl, waNumberEl].forEach((el) => {
+  [guestNameEl, guestCountEl, nightCountEl, waNumberEl, document.getElementById('mealPlanSelect'), document.getElementById('childCountSelect'), document.getElementById('addonCab'), document.getElementById('addonSightseeing'), document.getElementById('addonBbq')].filter(Boolean).forEach((el) => {
     el.addEventListener('input', updateBookingEstimate);
     el.addEventListener('change', updateBookingEstimate);
   });
@@ -1328,7 +1407,7 @@
   });
 
   /* ==================== CLOSING PAGES 1–3 LOGIC ==================== */
-  document.getElementById('splitCtaImg').src = ROUTE_EXTRA_IMGS.lake;
+  if (document.getElementById('splitCtaImg')) document.getElementById('splitCtaImg').src = CUSTOM_SECTION_IMGS.mistyCottages; //  ROUTE_EXTRA_IMGS.lake;
   document.getElementById('splitBookBtn').addEventListener('click', openBookingPopup);
 
   const GUIDE_CONTENT = {
