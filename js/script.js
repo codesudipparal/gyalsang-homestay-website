@@ -231,41 +231,43 @@
   /* ==================== SECTION 3: HERO STAGE LOGIC ==================== */
   document.getElementById('heroHeading').innerHTML = `${HOMESTAY_HERO_CONFIG.headingLine1}<br />${HOMESTAY_HERO_CONFIG.headingLine2}`;
 
-  // Rolling Search Placeholder (Slow upward glide + comfortable 3.8s pause + seamless loop)
+  // Rolling Search Placeholder (guarded safely when Hero Search Bar is replaced by Direct CTA)
   const rollingList = document.getElementById('rollingList');
-  const rollItems = HOMESTAY_HERO_CONFIG.rollingPlaceholders;
-  rollingList.innerHTML = '';
-  [...rollItems, rollItems[0]].forEach((p) => {
-    const item = document.createElement('div');
-    item.className = 'rolling-item';
-    item.textContent = p;
-    rollingList.appendChild(item);
-  });
   const heroSearchInput = document.getElementById('heroSearchInput');
-  if (heroSearchInput) {
   const rollingPlaceholder = document.getElementById('rollingPlaceholder');
-  let rollIdx = 0;
-  setInterval(() => {
-    if (document.activeElement === heroSearchInput || heroSearchInput.value.trim()) return;
-    rollIdx++;
-    rollingList.classList.remove('no-transition');
-    rollingList.style.transform = `translateY(-${rollIdx * 18}px)`;
-    if (rollIdx === rollItems.length) {
-      setTimeout(() => {
-        rollingList.classList.add('no-transition');
-        rollIdx = 0;
-        rollingList.style.transform = 'translateY(0px)';
-      }, 980);
-    }
-  }, 3800);
-  heroSearchInput.addEventListener('input', () => {
-    rollingPlaceholder.classList.toggle('hidden', heroSearchInput.value.length > 0);
-  });
-  document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const q = heroSearchInput.value.trim();
-    showToast(q ? `Searching homestay info for "${q}"...` : 'Type any topic (rooms, tariff, route, food)');
-  });
+  const heroSearchForm = document.getElementById('heroSearchForm');
+  if (rollingList && heroSearchInput && rollingPlaceholder && heroSearchForm) {
+    const rollItems = HOMESTAY_HERO_CONFIG.rollingPlaceholders;
+    rollingList.innerHTML = '';
+    [...rollItems, rollItems[0]].forEach((p) => {
+      const item = document.createElement('div');
+      item.className = 'rolling-item';
+      item.textContent = p;
+      rollingList.appendChild(item);
+    });
+    let rollIdx = 0;
+    setInterval(() => {
+      if (document.activeElement === heroSearchInput || heroSearchInput.value.trim()) return;
+      rollIdx++;
+      rollingList.classList.remove('no-transition');
+      rollingList.style.transform = `translateY(-${rollIdx * 18}px)`;
+      if (rollIdx === rollItems.length) {
+        setTimeout(() => {
+          rollingList.classList.add('no-transition');
+          rollIdx = 0;
+          rollingList.style.transform = 'translateY(0px)';
+        }, 980);
+      }
+    }, 3800);
+    heroSearchInput.addEventListener('input', () => {
+      rollingPlaceholder.classList.toggle('hidden', heroSearchInput.value.length > 0);
+    });
+    heroSearchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = heroSearchInput.value.trim();
+      showToast(q ? `Searching homestay info for "${q}"...` : 'Type any topic (rooms, tariff, route, food)');
+    });
+  }
 
   // 3 Quick-Action Cards
   const heroCardsEl = document.getElementById('heroCards');
@@ -340,8 +342,6 @@
   document.getElementById('heroNext').addEventListener('click', () => { goHero(hIdx + 1); startHeroAuto(); });
   document.getElementById('heroPrev').addEventListener('click', () => { goHero(hIdx <= 0 ? hTotal - 1 : hIdx - 1); startHeroAuto(); });
   startHeroAuto();
-
-  }
 
   /* ==================== SECTION 4: OUR STORY LOGIC ==================== */
   document.getElementById('storyHeading').innerHTML = HOMESTAY_STORY_CONFIG.headingHtml;
