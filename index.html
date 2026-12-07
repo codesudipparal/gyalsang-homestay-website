@@ -156,32 +156,6 @@
   <!-- ==================== SECTION 3: END ==================== -->
 
   <!-- ==================== SECTION 4: START (OUR STORY / MOUNTAIN HOSPITALITY) ==================== -->
-  <section class="story-band" id="story">
-    <div class="framework-box">
-      <div>
-        <h2 class="sec-title-bold" id="storyHeading">NOT JUST A HOMESTAY.<br />A HILLSIDE HOME.</h2>
-        <p class="framework-text" id="storyP1"></p>
-        <p class="framework-text" id="storyP2"></p>
-      </div>
-      <div class="v-divider" aria-hidden="true"></div>
-      <div class="framework-right">
-        <p class="framework-quote" id="storyQuote"></p>
-        <span class="quote-attr" id="storyAttr"></span>
-        <a href="#booking" class="brush-btn brush-btn--brown" id="storyCta" data-nav-link="booking">
-          <span id="storyCtaLabel">PLAN YOUR STAY &rarr;</span>
-        </a>
-        <button type="button" class="host-guide-trigger-btn" data-open-host-guide="host">
-          <span>Meet Your Host · UPI &amp; Travel Guide</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  
-  <!-- ==================== SECTION 4: END ==================== -->
-
-  <!-- ==================== SECTION 5: START (VERTICAL SCROLL-DRIVEN DRY-BRUSH SNAKE PATH) ==================== -->
   
   <div class="brush-section-divider" aria-hidden="true" style="background:#ffffff;">
     <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
@@ -191,14 +165,257 @@
       <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#f7f6f2" opacity="0.28" />
     </svg>
   </div>
-  <section class="route-band" id="route">
+<section class="rooms-shorts-band" id="rooms" aria-labelledby="roomsHeading">
+    <!-- Top Curvy Dry-Brush Transition from Section 5 -->
+    <div class="rooms-curve-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,18 C220,76 470,96 760,64 C1030,34 1245,12 1440,52 L1440,110 L0,110 Z" fill="#f1f5ef"></path>
+        <path d="M0,18 C220,76 470,96 760,64 C1030,34 1245,12 1440,52" fill="none" stroke="#c8d4c3" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="14 6 28 5 9 4" opacity="0.85"></path>
+        <path d="M0,25 C225,83 475,102 765,70 C1035,40 1248,19 1440,58" fill="none" stroke="#d84f2b" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 14 22 10" opacity="0.28"></path>
+      </svg>
+    </div>
+
+    <div class="rooms-shorts-inner">
+      <div class="rooms-header">
+        <div class="rooms-header-copy">
+          <span class="rooms-kicker">GYALSANG HOMESTAY · MOLATEY TEA GARDEN</span>
+          <h2 class="rooms-title" id="roomsHeading">ROOMS &amp; TARIFF</h2>
+          <p class="rooms-subtitle">
+            4 Bedrooms · 3 Bathrooms · Max 9 Guests · Starting from <strong>&#8377;1,300 + taxes / person</strong>. Tap any vertical reel card below to open the Shorts preview.
+          </p>
+        </div>
+
+        <!-- Subtle Shorts + Reels Watermark Icons (matching reference layout) -->
+        <div class="rooms-watermark-icons" aria-hidden="true">
+          <svg class="wm-icon wm-shorts" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M44.5 11.5C41.2 9.4 36.8 9.6 33.6 11.7L17.4 22.1C13.8 24.4 13.6 29.5 17 32.1L20.8 34.9L17.1 37.3C13.6 39.6 13.8 44.8 17.4 46.9L20.1 48.5C23.5 50.5 27.8 50.3 31 48.2L47.2 37.8C50.8 35.5 51 30.4 47.6 27.8L43.8 25L47.5 22.6C51 20.3 50.8 15.1 47.2 13L44.5 11.5Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M28 24.5L39 31L28 37.5V24.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="wm-icon wm-reels" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="12" width="40" height="40" rx="11" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M13 24H51" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M24 12L29 24M37 12L42 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M28 32L39 38.5L28 45V32Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="shorts-carousel-wrap">
+        <button class="shorts-nav-btn shorts-nav-prev" id="roomsPrevBtn" type="button" aria-label="Scroll previous room shorts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="shorts-track" id="roomsShortsTrack" role="list" aria-label="Room and tariff vertical reel cards"></div>
+        <button class="shorts-nav-btn shorts-nav-next" id="roomsNextBtn" type="button" aria-label="Scroll next room shorts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+
+      <div class="rooms-bottom-bar">
+        <div class="rooms-tariff-note">
+          <strong>Note:</strong> Demo preview visuals are currently shown. Replace with real Gyalsang Homestay room photos or MP4 reels in <code>room gallery</code>. Exact seasonal &amp; meal-plan tariff confirmed directly with the host.
+        </div>
+        <button class="brush-btn brush-btn--accent brush-btn--sm" id="roomsAskTariffBtn" type="button">
+          CHECK ROOM AVAILABILITY &rarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Curvy Dry-Brush Drawing End transitioning into Section 7 Gallery -->
+    <div class="rooms-curve-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,48 C210,104 455,108 725,58 C995,8 1245,18 1440,74 L1440,120 L0,120 Z" fill="#f7f6f2"></path>
+        <path d="M0,48 C210,104 455,108 725,58 C995,8 1245,18 1440,74" fill="none" stroke="#b9c6b4" stroke-width="3" stroke-linecap="round" stroke-dasharray="18 6 34 7 11 5" opacity="0.9"></path>
+        <path d="M0,55 C215,110 460,113 730,64 C1000,14 1248,25 1440,80" fill="none" stroke="#3f342b" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 12 24 9" opacity="0.32"></path>
+      </svg>
+    </div>
+  </section>
+  <div class="brush-section-divider" aria-hidden="true" style="background:#ffffff;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="transform: scaleX(-1);">
+      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#ffffff" />
+      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#ffffff" opacity="0.72" />
+      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#ffffff" opacity="0.42" />
+      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#ffffff" opacity="0.28" />
+    </svg>
+  </div>
+<section class="booking-band" id="booking">
+    <div class="booking-container">
+      <div class="booking-grid">
+        <!-- Left: Low-Contrast Watermark + Moving Photo + Heading + 2x2 Stats + Book-Icon Popup CTA -->
+        <div class="booking-showcase-col">
+          <div class="booking-visual-stage">
+            <div class="moving-showcase-frame" id="bookingShowcaseFrame">
+              <img src="" alt="Tea garden sunrise" class="moving-showcase-img active" id="showcaseImg0" />
+              <img src="" alt="Clean wooden bedroom" class="moving-showcase-img" id="showcaseImg1" />
+              <img src="" alt="Private rooftop monastery" class="moving-showcase-img" id="showcaseImg2" />
+              <div class="moving-showcase-fade"></div>
+            </div>
+          </div>
+
+          <h2 class="live-heading">
+            DIRECT WHATSAPP
+            <span>BOOKING with THE HOST</span>
+          </h2>
+
+          <div class="live-stats-2x2">
+            <div class="ls-item">
+              <div class="ls-val">4 Beds</div>
+              <div class="ls-lbl">3 Bathrooms &middot; Max 9 Guests</div>
+            </div>
+            <div class="ls-item">
+              <div class="ls-val">₹1,300+</div>
+              <div class="ls-lbl">Starting tariff (+ taxes / person)</div>
+            </div>
+            <div class="ls-item">
+              <div class="ls-val">4.8 ★</div>
+              <div class="ls-lbl">120 Verified Google Reviews</div>
+            </div>
+            <div class="ls-item">
+              <div class="ls-val">12:00 PM</div>
+              <div class="ls-lbl">Check-in &middot; Couple Friendly</div>
+            </div>
+          </div>
+
+          <button type="button" class="brush-btn brush-btn--accent booking-cta-spotlight" id="openBookingModalBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <line x1="9" y1="7" x2="16" y2="7"/>
+              <line x1="9" y1="11" x2="14" y2="11"/>
+            </svg>
+            <span>BOOK DIRECT NOW &rarr;</span>
+          </button>
+          <button type="button" class="host-guide-trigger-btn" data-open-host-guide="upi" style="margin-top:12px;">Direct UPI (+91 99073 16209) &amp; Mountain Travel Guide &rarr;</button>
+        </div>
+
+        <!-- Right: Clean White Real-Calendar Card (No Heavy Background) -->
+        <div class="real-cal-card">
+          <div class="real-cal-header">
+            <div class="real-cal-month-row">
+              <div class="cal-nav-group">
+                <button type="button" class="cal-nav-btn" id="calPrevMonthBtn" aria-label="Previous month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <span class="real-cal-month" id="calMonthTitle">December 2026</span>
+                <button type="button" class="cal-nav-btn" id="calNextMonthBtn" aria-label="Next month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+              <span class="real-cal-sub">Live Availability · Next 6 Months</span>
+            </div>
+            <div class="real-cal-dows">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+          </div>
+
+          <div class="real-cal-body">
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+
+          <div class="real-cal-footer">
+            <div class="real-cal-detail">
+              <div class="cal-detail-date" id="calSelectedDate">12th December, 12:00 PM Check-in</div>
+              <span class="cal-detail-pill" id="calSelectedPill">1–2 ROOMS LEFT</span>
+              <div class="cal-detail-name" id="calSelectedStatus">Gyalsang Homestay &middot; Direct Stay</div>
+            </div>
+            <button type="button" class="cal-book-link" id="calOpenPopupBtn">BOOK THIS DATE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="brush-section-divider" aria-hidden="true" style="background:#f7f6f2;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#ffffff" />
+      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#ffffff" opacity="0.72" />
+      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#ffffff" opacity="0.42" />
+      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#ffffff" opacity="0.28" />
+    </svg>
+  </div>
+<section class="gallery-band" id="gallery">
+    <div class="gallery-container">
+      <div class="gallery-head">
+        <div>
+          <h2 class="sec-title-bold">HOMESTAY PHOTO GALLERY</h2>
+          <p class="route-sub">
+            Filter by views, rooms, home-cooked meals, or nearby nature — tap any photo for full-screen zoom &amp; slideshow.
+          </p>
+        </div>
+        <a href="#booking" class="brush-btn brush-btn--brown brush-btn--sm" data-nav-link="booking">
+          BOOK YOUR STAY &rarr;
+        </a>
+      </div>
+
+      <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="Filter homestay gallery"></div>
+      <div class="gallery-carousel-wrap" id="galleryCarouselWrap">
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+      <div class="gallery-controls-row">
+        <div class="gal-dots" id="galDots"></div>
+        <div class="gal-arrow-group">
+          <button type="button" class="gal-arrow-btn" id="galPrevBtn" aria-label="Previous gallery card">&#10094;</button>
+          <button type="button" class="gal-arrow-btn" id="galNextBtn" aria-label="Next gallery card">&#10095;</button>
+        </div>
+      </div>
+
+      <p class="gallery-note">
+        *Preview mountain imagery shown — real homestay gallery photos coming soon.
+      </p>
+    </div>
+  </section>
+  <div class="brush-section-divider" aria-hidden="true" style="background:#faf1ef;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="transform: scaleX(-1);">
+      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#f7f6f2" />
+      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#f7f6f2" opacity="0.72" />
+      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#f7f6f2" opacity="0.42" />
+      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#f7f6f2" opacity="0.28" />
+    </svg>
+  </div>
+<section class="reviews-band" id="reviews">
+    <div class="reviews-container">
+      <div class="reviews-head">
+        <div>
+          <h2 class="sec-title-bold">VERIFIED GUEST REVIEWS</h2>
+          <div class="rating-badges-row">
+            <span class="rating-chip">★ <strong>4.8 / 5</strong> Google Maps (120 Reviews)</span>
+            <span class="rating-chip">★ <strong>4.9</strong> FusionStays</span>
+            <span class="rating-chip">★ <strong>4.7</strong> Justdial</span>
+          </div>
+        </div>
+        <button type="button" class="brush-btn brush-btn--accent brush-btn--sm" id="openFeedbackBtn">
+          ✍️ SHARE FEEDBACK &rarr;
+        </button>
+      </div>
+
+      <div class="praise-pills">
+        <span class="praise-pill">Property <strong>(28)</strong></span>
+        <span class="praise-pill">Service <strong>(26)</strong></span>
+        <span class="praise-pill">Dining <strong>(21)</strong></span>
+        <span class="praise-pill">Atmosphere <strong>(16)</strong></span>
+        <span class="praise-pill">Nature <strong>(9)</strong></span>
+        <span class="praise-pill">Room <strong>(9)</strong></span>
+        <span class="praise-pill">Location <strong>(8)</strong></span>
+        <span class="praise-pill">Cleanliness <strong>(7)</strong></span>
+      </div>
+
+      <div class="rev-carousel-wrap" id="revCarouselWrap">
+        <div class="rev-track" id="revTrack"></div>
+      </div>
+
+      <div class="gallery-controls-row">
+        <div class="gal-dots" id="revDots"></div>
+        <div class="gal-arrow-group">
+          <button type="button" class="gal-arrow-btn" id="revPrevBtn" aria-label="Previous review">&#10094;</button>
+          <button type="button" class="gal-arrow-btn" id="revNextBtn" aria-label="Next review">&#10095;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="brush-section-divider" aria-hidden="true" style="background:#ffffff;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#faf1ef" />
+      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#faf1ef" opacity="0.72" />
+      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#faf1ef" opacity="0.42" />
+      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#faf1ef" opacity="0.28" />
+    </svg>
+  </div>
+<section class="route-band" id="route">
     <div class="route-container">
       <div class="route-head">
         <div>
-          <h2 class="sec-title-bold">SCROLL THE HAND-DRAWN MOUNTAIN SNAKE PATH</h2>
-          <p class="route-sub">
-            As you scroll down, the dry-brush trail draws from upper-left to lower-right — guiding you through every scenic stop to Gyalsang Homestay.
-          </p>
+          <h2 class="sec-title-bold">HOW TO REACH · SCENIC MOUNTAIN ROUTE</h2>
+          <p class="route-sub">Choose your arrival corridor to view key viewpoints and directions to Molatey Tea Garden.</p>
         </div>
         <button type="button" class="brush-btn brush-btn--dark brush-btn--sm" id="detectRouteBtn">
           📍 DETECT MY ROUTE
@@ -347,104 +564,51 @@
       </div>
     </div>
   </section>
-  <!-- ==================== SECTION 5: END ==================== -->
-
-  <!-- ==================== SECTION 6: START (ROOMS & TARIFF - SHORTS CARDS + CURVY DRY-BRUSH ENDS) ==================== -->
-  <section class="rooms-shorts-band" id="rooms" aria-labelledby="roomsHeading">
-    <!-- Top Curvy Dry-Brush Transition from Section 5 -->
-    <div class="rooms-curve-top" aria-hidden="true">
-      <svg viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,18 C220,76 470,96 760,64 C1030,34 1245,12 1440,52 L1440,110 L0,110 Z" fill="#f1f5ef"></path>
-        <path d="M0,18 C220,76 470,96 760,64 C1030,34 1245,12 1440,52" fill="none" stroke="#c8d4c3" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="14 6 28 5 9 4" opacity="0.85"></path>
-        <path d="M0,25 C225,83 475,102 765,70 C1035,40 1248,19 1440,58" fill="none" stroke="#d84f2b" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 14 22 10" opacity="0.28"></path>
-      </svg>
-    </div>
-
-    <div class="rooms-shorts-inner">
-      <div class="rooms-header">
-        <div class="rooms-header-copy">
-          <span class="rooms-kicker">GYALSANG HOMESTAY · MOLATEY TEA GARDEN</span>
-          <h2 class="rooms-title" id="roomsHeading">ROOMS &amp; TARIFF</h2>
-          <p class="rooms-subtitle">
-            4 Bedrooms · 3 Bathrooms · Max 9 Guests · Starting from <strong>&#8377;1,300 + taxes / person</strong>. Tap any vertical reel card below to open the Shorts preview.
-          </p>
-        </div>
-
-        <!-- Subtle Shorts + Reels Watermark Icons (matching reference layout) -->
-        <div class="rooms-watermark-icons" aria-hidden="true">
-          <svg class="wm-icon wm-shorts" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M44.5 11.5C41.2 9.4 36.8 9.6 33.6 11.7L17.4 22.1C13.8 24.4 13.6 29.5 17 32.1L20.8 34.9L17.1 37.3C13.6 39.6 13.8 44.8 17.4 46.9L20.1 48.5C23.5 50.5 27.8 50.3 31 48.2L47.2 37.8C50.8 35.5 51 30.4 47.6 27.8L43.8 25L47.5 22.6C51 20.3 50.8 15.1 47.2 13L44.5 11.5Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M28 24.5L39 31L28 37.5V24.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-          </svg>
-          <svg class="wm-icon wm-reels" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="12" y="12" width="40" height="40" rx="11" stroke="currentColor" stroke-width="2.4"/>
-            <path d="M13 24H51" stroke="currentColor" stroke-width="2.2"/>
-            <path d="M24 12L29 24M37 12L42 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M28 32L39 38.5L28 45V32Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-          </svg>
-        </div>
+  <div class="brush-section-divider" aria-hidden="true" style="background:#f7f6f2;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="transform: scaleX(-1);">
+      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#ffffff" />
+      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#ffffff" opacity="0.72" />
+      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#ffffff" opacity="0.42" />
+      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#ffffff" opacity="0.28" />
+    </svg>
+  </div>
+<section class="story-band" id="story">
+    <div class="framework-box">
+      <div>
+        <h2 class="sec-title-bold" id="storyHeading">NOT JUST A HOMESTAY.<br />A HILLSIDE HOME.</h2>
+        <p class="framework-text" id="storyP1"></p>
+        <p class="framework-text" id="storyP2"></p>
       </div>
-
-      <div class="shorts-carousel-wrap">
-        <button class="shorts-nav-btn shorts-nav-prev" id="roomsPrevBtn" type="button" aria-label="Scroll previous room shorts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-        <div class="shorts-track" id="roomsShortsTrack" role="list" aria-label="Room and tariff vertical reel cards"></div>
-        <button class="shorts-nav-btn shorts-nav-next" id="roomsNextBtn" type="button" aria-label="Scroll next room shorts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-      </div>
-
-      <div class="rooms-bottom-bar">
-        <div class="rooms-tariff-note">
-          <strong>Note:</strong> Demo preview visuals are currently shown. Replace with real Gyalsang Homestay room photos or MP4 reels in <code>room gallery</code>. Exact seasonal &amp; meal-plan tariff confirmed directly with the host.
-        </div>
-        <button class="brush-btn brush-btn--accent brush-btn--sm" id="roomsAskTariffBtn" type="button">
-          CHECK ROOM AVAILABILITY &rarr;
+      <div class="v-divider" aria-hidden="true"></div>
+      <div class="framework-right">
+        <p class="framework-quote" id="storyQuote"></p>
+        <span class="quote-attr" id="storyAttr"></span>
+        <a href="#booking" class="brush-btn brush-btn--brown" id="storyCta" data-nav-link="booking">
+          <span id="storyCtaLabel">PLAN YOUR STAY &rarr;</span>
+        </a>
+        <button type="button" class="host-guide-trigger-btn" data-open-host-guide="host">
+          <span>Meet Your Host · UPI &amp; Travel Guide</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
       </div>
     </div>
-
-    <!-- Bottom Curvy Dry-Brush Drawing End transitioning into Section 7 Gallery -->
-    <div class="rooms-curve-bottom" aria-hidden="true">
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,48 C210,104 455,108 725,58 C995,8 1245,18 1440,74 L1440,120 L0,120 Z" fill="#f7f6f2"></path>
-        <path d="M0,48 C210,104 455,108 725,58 C995,8 1245,18 1440,74" fill="none" stroke="#b9c6b4" stroke-width="3" stroke-linecap="round" stroke-dasharray="18 6 34 7 11 5" opacity="0.9"></path>
-        <path d="M0,55 C215,110 460,113 730,64 C1000,14 1248,25 1440,80" fill="none" stroke="#3f342b" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 12 24 9" opacity="0.32"></path>
-      </svg>
-    </div>
   </section>
+
+  
+  <!-- ==================== SECTION 4: END ==================== -->
+
+  <!-- ==================== SECTION 5: START (VERTICAL SCROLL-DRIVEN DRY-BRUSH SNAKE PATH) ==================== -->
+
+
+  <!-- ==================== SECTION 5: END ==================== -->
+
+  <!-- ==================== SECTION 6: START (ROOMS & TARIFF - SHORTS CARDS + CURVY DRY-BRUSH ENDS) ==================== -->
+  
   <!-- ==================== SECTION 6: END ==================== -->
 
 
   <!-- ==================== SECTION 7: START (INTERACTIVE HOMESTAY GALLERY) ==================== -->
-  <section class="gallery-band" id="gallery">
-    <div class="gallery-container">
-      <div class="gallery-head">
-        <div>
-          <h2 class="sec-title-bold">HOMESTAY PHOTO GALLERY</h2>
-          <p class="route-sub">
-            Filter by views, rooms, home-cooked meals, or nearby nature — tap any photo for full-screen zoom &amp; slideshow.
-          </p>
-        </div>
-        <a href="#booking" class="brush-btn brush-btn--brown brush-btn--sm" data-nav-link="booking">
-          BOOK YOUR STAY &rarr;
-        </a>
-      </div>
-
-      <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="Filter homestay gallery"></div>
-      <div class="gallery-carousel-wrap" id="galleryCarouselWrap">
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-      <div class="gallery-controls-row">
-        <div class="gal-dots" id="galDots"></div>
-        <div class="gal-arrow-group">
-          <button type="button" class="gal-arrow-btn" id="galPrevBtn" aria-label="Previous gallery card">&#10094;</button>
-          <button type="button" class="gal-arrow-btn" id="galNextBtn" aria-label="Next gallery card">&#10095;</button>
-        </div>
-      </div>
-
-      <p class="gallery-note">
-        *Preview mountain imagery shown — real homestay gallery photos coming soon.
-      </p>
-    </div>
-  </section>
+  
   <!-- ==================== SECTION 7: END ==================== -->
 
   <!-- Interactive Gallery Lightbox Modal -->
@@ -469,97 +633,7 @@
 
   <!-- ==================== SECTION 8: START (REAL CALENDAR + MOVING VISUAL + POPUP BOOKING) ==================== -->
 
-  
-  <div class="brush-section-divider" aria-hidden="true" style="background:#ffffff;">
-    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="transform: scaleX(-1);">
-      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#f7f6f2" />
-      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#f7f6f2" opacity="0.72" />
-      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#f7f6f2" opacity="0.42" />
-      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#f7f6f2" opacity="0.28" />
-    </svg>
-  </div>
-  <section class="booking-band" id="booking">
-    <div class="booking-container">
-      <div class="booking-grid">
-        <!-- Left: Low-Contrast Watermark + Moving Photo + Heading + 2x2 Stats + Book-Icon Popup CTA -->
-        <div class="booking-showcase-col">
-          <div class="booking-visual-stage">
-            <div class="moving-showcase-frame" id="bookingShowcaseFrame">
-              <img src="" alt="Tea garden sunrise" class="moving-showcase-img active" id="showcaseImg0" />
-              <img src="" alt="Clean wooden bedroom" class="moving-showcase-img" id="showcaseImg1" />
-              <img src="" alt="Private rooftop monastery" class="moving-showcase-img" id="showcaseImg2" />
-              <div class="moving-showcase-fade"></div>
-            </div>
-          </div>
 
-          <h2 class="live-heading">
-            DIRECT WHATSAPP
-            <span>BOOKING with THE HOST</span>
-          </h2>
-
-          <div class="live-stats-2x2">
-            <div class="ls-item">
-              <div class="ls-val">4 Beds</div>
-              <div class="ls-lbl">3 Bathrooms &middot; Max 9 Guests</div>
-            </div>
-            <div class="ls-item">
-              <div class="ls-val">₹1,300+</div>
-              <div class="ls-lbl">Starting tariff (+ taxes / person)</div>
-            </div>
-            <div class="ls-item">
-              <div class="ls-val">4.8 ★</div>
-              <div class="ls-lbl">120 Verified Google Reviews</div>
-            </div>
-            <div class="ls-item">
-              <div class="ls-val">12:00 PM</div>
-              <div class="ls-lbl">Check-in &middot; Couple Friendly</div>
-            </div>
-          </div>
-
-          <button type="button" class="brush-btn brush-btn--accent booking-cta-spotlight" id="openBookingModalBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              <line x1="9" y1="7" x2="16" y2="7"/>
-              <line x1="9" y1="11" x2="14" y2="11"/>
-            </svg>
-            <span>BOOK DIRECT NOW &rarr;</span>
-          </button>
-          <button type="button" class="host-guide-trigger-btn" data-open-host-guide="upi" style="margin-top:12px;">Direct UPI (+91 99073 16209) &amp; Mountain Travel Guide &rarr;</button>
-        </div>
-
-        <!-- Right: Clean White Real-Calendar Card (No Heavy Background) -->
-        <div class="real-cal-card">
-          <div class="real-cal-header">
-            <div class="real-cal-month-row">
-              <div class="cal-nav-group">
-                <button type="button" class="cal-nav-btn" id="calPrevMonthBtn" aria-label="Previous month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <span class="real-cal-month" id="calMonthTitle">December 2026</span>
-                <button type="button" class="cal-nav-btn" id="calNextMonthBtn" aria-label="Next month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </div>
-              <span class="real-cal-sub">Live Availability · Next 6 Months</span>
-            </div>
-            <div class="real-cal-dows">
-              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-            </div>
-          </div>
-
-          <div class="real-cal-body">
-            <div class="cal-grid" id="calGrid"></div>
-          </div>
-
-          <div class="real-cal-footer">
-            <div class="real-cal-detail">
-              <div class="cal-detail-date" id="calSelectedDate">12th December, 12:00 PM Check-in</div>
-              <span class="cal-detail-pill" id="calSelectedPill">1–2 ROOMS LEFT (DEMO)</span>
-              <div class="cal-detail-name" id="calSelectedStatus">Gyalsang Homestay &middot; Direct Stay</div>
-            </div>
-            <button type="button" class="cal-book-link" id="calOpenPopupBtn">BOOK THIS DATE</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Popup Booking Page Modal (Opens when clicking Book Icon CTA or Calendar Date Action) -->
   <!-- Room Shorts Vertical Video/Preview Modal -->
@@ -624,22 +698,22 @@
       <div class="calc-field">
         <label for="waNumberSelect">Listed Host Number</label>
         <select id="waNumberSelect" class="calc-select">
-          <option value="919907316209">Direct Booking WhatsApp: +91 99073 16209</option>
+          <option value="919907316209">+91 99073 16209 (Host)</option>
         </select>
       </div>
       <div class="calc-field">
         <label for="mealPlanSelect">Meal Plan</label>
         <select id="mealPlanSelect" class="calc-select">
-          <option value="room_only">Room Only (Base Tariff)</option>
-          <option value="all_meals" selected>Stay + 4-Time Home-Cooked Meals (Confirm rate with host)</option>
+          <option value="room_only">Room Only</option>
+          <option value="all_meals" selected>Stay + 4-Time Meals</option>
         </select>
       </div>
       <div class="calc-field">
         <label for="childCountSelect">Children (Under 8 yrs)</label>
         <select id="childCountSelect" class="calc-select">
           <option value="0" selected>0 Children</option>
-          <option value="1">1 Child (Confirm child policy with host)</option>
-          <option value="2">2 Children (Confirm child policy with host)</option>
+          <option value="1">1 Child (Under 8 yrs)</option>
+          <option value="2">2 Children (Under 8 yrs)</option>
         </select>
       </div>
     </div>
@@ -684,58 +758,8 @@
   <!-- ==================== SECTION 8: END ==================== -->
 
   <!-- ==================== SECTION 9: START (VERIFIED GUEST REVIEWS & SHARE FEEDBACK) ==================== -->
-  
-  <div class="brush-section-divider" aria-hidden="true" style="background:#faf1ef;">
-    <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
-      <!-- Upper section base sweep with organic dry-brush wave edge -->
-      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#ffffff" />
-      <!-- Secondary feathered dry-brush bristle streak -->
-      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#ffffff" opacity="0.72" />
-      <!-- Delicate torn-edge paint trail (dry brush highlight) -->
-      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#ffffff" opacity="0.42" />
-      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#ffffff" opacity="0.28" />
-    </svg>
-  </div>
-  <section class="reviews-band" id="reviews">
-    <div class="reviews-container">
-      <div class="reviews-head">
-        <div>
-          <h2 class="sec-title-bold">VERIFIED GUEST REVIEWS</h2>
-          <div class="rating-badges-row">
-            <span class="rating-chip">★ <strong>4.8 / 5</strong> Google Maps (120 Reviews)</span>
-            <span class="rating-chip">★ <strong>4.9</strong> FusionStays</span>
-            <span class="rating-chip">★ <strong>4.7</strong> Justdial</span>
-          </div>
-        </div>
-        <button type="button" class="brush-btn brush-btn--accent brush-btn--sm" id="openFeedbackBtn">
-          ✍️ SHARE FEEDBACK &rarr;
-        </button>
-      </div>
 
-      <div class="praise-pills">
-        <span class="praise-pill">Property <strong>(28)</strong></span>
-        <span class="praise-pill">Service <strong>(26)</strong></span>
-        <span class="praise-pill">Dining <strong>(21)</strong></span>
-        <span class="praise-pill">Atmosphere <strong>(16)</strong></span>
-        <span class="praise-pill">Nature <strong>(9)</strong></span>
-        <span class="praise-pill">Room <strong>(9)</strong></span>
-        <span class="praise-pill">Location <strong>(8)</strong></span>
-        <span class="praise-pill">Cleanliness <strong>(7)</strong></span>
-      </div>
 
-      <div class="rev-carousel-wrap" id="revCarouselWrap">
-        <div class="rev-track" id="revTrack"></div>
-      </div>
-
-      <div class="gallery-controls-row">
-        <div class="gal-dots" id="revDots"></div>
-        <div class="gal-arrow-group">
-          <button type="button" class="gal-arrow-btn" id="revPrevBtn" aria-label="Previous review">&#10094;</button>
-          <button type="button" class="gal-arrow-btn" id="revNextBtn" aria-label="Next review">&#10095;</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Share Feedback Popup Modal -->
   <div class="feedback-modal-dialog" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
@@ -786,175 +810,23 @@
   <!-- ==================== SECTION 9: END ==================== -->
 
   <!-- ==================== SECTION 10: START (ONLINE LINKS HUB + SMILING GUEST MARQUEE) ==================== -->
-  
-  <div class="brush-section-divider" aria-hidden="true" style="background:#eff4ee;">
-    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="transform: scaleX(-1);">
-      <!-- Upper section base sweep with organic dry-brush wave edge -->
-      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#faf1ef" />
-      <!-- Secondary feathered dry-brush bristle streak -->
-      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#faf1ef" opacity="0.72" />
-      <!-- Delicate torn-edge paint trail (dry brush highlight) -->
-      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#faf1ef" opacity="0.42" />
-      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#faf1ef" opacity="0.28" />
-    </svg>
-  </div>
-  <section class="community-band" id="community">
-    <div class="community-container">
-      <!-- Left: Phone-Style Hub Showing All Verified Online Links -->
-      <div class="online-hub-col">
-        <div class="phone-halo-wrap">
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <div class="phone-notch"></div>
-              <div class="phone-brand-mini">
-                <strong>Gyalsang Homestay</strong>
-                <span>Verified Online Profiles &amp; Direct Links</span>
-              </div>
-              <div class="online-links-stack">
-                <a href="https://maps.google.com/maps?cid=320010816883169143" target="_blank" rel="noopener noreferrer" class="online-link-pill">
-                  <span class="app-pill-left">
-                    <span class="app-icon-box app-icon-maps">
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#ea4335"/><circle cx="12" cy="9" r="2.7" fill="#ffffff"/></svg>
-                    </span>
-                    <span>Open Google Maps<small>4.8★ · 120 Reviews</small></span>
-                  </span>
-                  <span>&#8599;</span>
-                </a>
 
-                <a href="https://instagram.com/gyalsang_homestay" target="_blank" rel="noopener noreferrer" class="online-link-pill">
-                  <span class="app-pill-left">
-                    <span class="app-icon-box app-icon-insta">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="#ffffff" stroke="none"/></svg>
-                    </span>
-                    <span>Open Instagram<small>@gyalsang_homestay</small></span>
-                  </span>
-                  <span>&#8599;</span>
-                </a>
 
-                <a href="https://wa.me/919907316209" target="_blank" rel="noopener noreferrer" class="online-link-pill">
-                  <span class="app-pill-left">
-                    <span class="app-icon-box app-icon-wa">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                    </span>
-                    <span>WhatsApp Direct<small>+91 99073 16209 (Maps)</small></span>
-                  </span>
-                  <span>&#8599;</span>
-                </a>
-
-                <a href="https://wa.me/919907316209" target="_blank" rel="noopener noreferrer" class="online-link-pill">
-                  <span class="app-pill-left">
-                    <span class="app-icon-box app-icon-wa">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                    </span>
-                    <span>WhatsApp (Insta)<small>+91 99073 16209</small></span>
-                  </span>
-                  <span>&#8599;</span>
-                </a>
-
-                <a href="#reviews" class="online-link-pill" data-nav-link="reviews">
-                  <span class="app-pill-left">
-                    <span class="app-icon-box app-icon-star">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                    </span>
-                    <span>FusionStays &amp; Justdial<small>4.9★ &middot; 4.7★ Verified</small></span>
-                  </span>
-                  <span>&rarr;</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <h3 class="hub-heading">ALL ONLINE LINKS</h3>
-        <p class="hub-sub">Connect directly on Maps, Instagram, or WhatsApp — zero middlemen.</p>
-      </div>
-
-      <!-- Right: Paint-Splatter Masked Auto-Sliding Smiling Guest Wall -->
-      <div class="smiles-col">
-        <div class="splatter-stage">
-          <!-- Terracotta & Sage Decorative Paint Flecks around the Splatter Cutout -->
-          <svg class="splatter-accent-flecks" viewBox="0 0 600 300" aria-hidden="true">
-            <circle cx="28" cy="224" r="7" fill="#d86843" opacity="0.72" />
-            <circle cx="48" cy="242" r="4" fill="#d86843" opacity="0.65" />
-            <circle cx="168" cy="276" r="6" fill="#d86843" opacity="0.7" />
-            <circle cx="385" cy="278" r="8" fill="#d86843" opacity="0.68" />
-            <circle cx="566" cy="58" r="6" fill="#7c967a" opacity="0.65" />
-            <circle cx="552" cy="244" r="5" fill="#d86843" opacity="0.65" />
-            <circle cx="96" cy="22" r="5" fill="#7c967a" opacity="0.6" />
-          </svg>
-
-          <div class="splatter-viewport">
-            <div class="smiles-marquee-track" id="smilesMarqueeTrack"></div>
-          </div>
-        </div>
-
-        <div class="smiles-kicker">HAPPY SMILES AT OUR HOMESTAY</div>
-        <div class="smiles-big">120+ VERIFIED GUESTS</div>
-        <p class="smiles-note">
-          Drop any client’s real smiling guest photos into <code>GUEST_SMILE_PHOTOS</code> — they automatically slide inside this paint-splatter frame.
-        </p>
-      </div>
-    </div>
-  </section>
   <!-- ==================== SECTION 10: END ==================== -->
 
   <!-- ==================== CLOSING PAGE 1: MISTY MOUNTAIN GUIDE (IMAGE 1) ==================== -->
-  
-  <div class="brush-section-divider" aria-hidden="true" style="background:#ffffff;">
-    <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
-      <!-- Upper section base sweep with organic dry-brush wave edge -->
-      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#eff4ee" />
-      <!-- Secondary feathered dry-brush bristle streak -->
-      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#eff4ee" opacity="0.72" />
-      <!-- Delicate torn-edge paint trail (dry brush highlight) -->
-      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#eff4ee" opacity="0.42" />
-      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#eff4ee" opacity="0.28" />
-    </svg>
-  </div>
-  <section class="mountain-guide-band" id="amenities">
-    <span id="rules" style="position:absolute;top:0;"></span>
-    <span id="nearby" style="position:absolute;top:0;"></span>
-    <span id="faq" style="position:absolute;top:0;"></span>
 
-    <!-- Soft Misty Himalayan Peak SVG Background -->
-    <svg class="mountain-mist-bg" viewBox="0 0 1400 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="peakGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c6c2bc" stop-opacity="0.62" />
-          <stop offset="68%" stop-color="#e3e0da" stop-opacity="0.34" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="peakShade" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#9e9992" stop-opacity="0.44" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M120,540 L420,280 L550,340 L700,72 L835,288 L980,210 L1280,540 Z" fill="url(#peakGrad)" />
-      <path d="M700,72 L760,245 L835,288 L790,540 L540,540 L635,260 Z" fill="url(#peakShade)" />
-      <path d="M0,540 L260,360 L440,420 L610,330 L880,410 L1140,320 L1400,450 L1400,540 Z" fill="#ffffff" opacity="0.72" />
-    </svg>
 
-    <div class="mountain-guide-inner">
-      <h2 class="mountain-guide-title">MOUNTAIN STAY GUIDE</h2>
-      <div class="mountain-guide-links">
-        <button type="button" class="mountain-link-btn" data-guide="amenities">AMENITIES &amp; FACILITIES</button>
-        <button type="button" class="mountain-link-btn" data-guide="rules">HOUSE RULES &amp; TIMINGS</button>
-        <button type="button" class="mountain-link-btn" data-guide="nearby">NEARBY PLACES &amp; FAQ</button>
-      </div>
-      <p class="mountain-quote">“The mark of a true mountain home is that it takes you to silence.”</p>
-    </div>
-  </section>
 
   <!-- ==================== CLOSING PAGE 2: PARCHMENT SPLIT CTA BANNER (IMAGE 2) ==================== -->
-  
+
+
   <div class="brush-section-divider" aria-hidden="true" style="background:#f4eadb;">
-    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="transform: scaleX(-1);">
-      <!-- Upper section base sweep with organic dry-brush wave edge -->
-      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#ffffff" />
-      <!-- Secondary feathered dry-brush bristle streak -->
-      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#ffffff" opacity="0.72" />
-      <!-- Delicate torn-edge paint trail (dry brush highlight) -->
-      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#ffffff" opacity="0.42" />
-      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#ffffff" opacity="0.28" />
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+      <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#f7f6f2" />
+      <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#f7f6f2" opacity="0.72" />
+      <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#f7f6f2" opacity="0.42" />
+      <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#f7f6f2" opacity="0.28" />
     </svg>
   </div>
   <section class="split-cta-band">
@@ -979,14 +851,12 @@
   </section>
 
   <!-- ==================== CLOSING PAGE 3: DARK ESPRESSO FOOTER (IMAGE 3) ==================== -->
-  
+
+
   <div class="brush-section-divider" aria-hidden="true" style="background:#292522;">
-    <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
-      <!-- Upper section base sweep with organic dry-brush wave edge -->
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="transform: scaleX(-1);">
       <path d="M0,0 L1440,0 L1440,14 C1320,10 1210,22 1080,26 C920,31 790,15 620,22 C450,29 310,36 160,22 C85,15 35,19 0,24 Z" fill="#f4eadb" />
-      <!-- Secondary feathered dry-brush bristle streak -->
       <path d="M40,22 C190,34 340,42 520,38 C680,34 810,26 980,32 C1130,37 1270,28 1390,18 C1310,23 1160,27 990,23 C820,19 670,26 510,29 C350,32 185,25 40,22 Z" fill="#f4eadb" opacity="0.72" />
-      <!-- Delicate torn-edge paint trail (dry brush highlight) -->
       <path d="M180,36 C330,48 510,50 710,43 C870,38 1030,42 1190,33 C1060,36 890,33 715,38 C520,43 345,42 180,36 Z" fill="#f4eadb" opacity="0.42" />
       <path d="M410,47 C540,54 690,52 840,47 C700,49 555,50 410,47 Z" fill="#f4eadb" opacity="0.28" />
     </svg>
@@ -1007,15 +877,12 @@
           <button type="button" class="footer-link" data-guide="amenities">Amenities &amp; Parking</button>
           <button type="button" class="footer-link" data-guide="rules">House Rules &amp; Timings</button>
           <button type="button" class="footer-link" data-guide="nearby">Nearby Sightseeing</button>
-          <a href="#community" class="footer-link">All Online Links</a>
           <a href="owner-login.html" class="footer-link" style="color:#f4a261;font-weight:700;">Owner Login &amp; Control &rarr;</a>
         </div>
 
         <div class="footer-col">
           <a href="https://maps.google.com/maps?cid=320010816883169143" target="_blank" rel="noopener noreferrer" class="footer-link">Google Maps (4.8★)</a>
           <a href="https://instagram.com/gyalsang_homestay" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram (@gyalsang_homestay)</a>
-          <span class="footer-link" style="color:#a9a198;cursor:default;">FusionStays (4.9★)</span>
-          <span class="footer-link" style="color:#a9a198;cursor:default;">Justdial (4.7★)</span>
           <span class="footer-link" style="color:#a9a198;cursor:default;">Plus Code: W5RR+5XF</span>
         </div>
 
@@ -1172,7 +1039,7 @@
             <p class="hg-text">
               Booking directly connects you straight with the hosting family in Molatey Tea Garden, Tabakoshi–Mirik — warm home-cooked meals, quiet hills, and 0% middleman commission.
             </p>
-            <p class="hg-note">Real host portrait &amp; family bio will be added here with owner permission.</p>
+            <p class="hg-note">Direct family hospitality · Molatey Tea Garden, Darjeeling.</p>
           </div>
         </div>
         <div class="hg-action-row">

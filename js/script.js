@@ -1128,13 +1128,13 @@
     selectedDay = d;
     calGrid.querySelectorAll('.cal-day').forEach((el) => el.classList.toggle('active', Number(el.dataset.day) === d));
     document.getElementById('calSelectedDate').textContent = `${ordinal(d)} ${MONTH_NAMES[activeMonth]} ${activeYear}, 12:00 PM Check-in`;
-    let pill = '4 ROOMS OPEN (DEMO)';
+    let pill = '4 ROOMS AVAILABLE';
     let stText = 'Gyalsang Homestay · Instant WhatsApp Booking';
     if (HOMESTAY_BOOKING_CONFIG.demoBooked.has(d)) {
-      pill = 'MARKED FULL (DEMO)';
+      pill = 'BOOKED FULL';
       stText = 'Confirm live cancellation slots on WhatsApp';
     } else if (HOMESTAY_BOOKING_CONFIG.demoLimited.has(d)) {
-      pill = '1–2 ROOMS LEFT (DEMO)';
+      pill = '1–2 ROOMS LEFT';
       stText = 'Gyalsang Homestay · Limited Rooms Left';
     }
     document.getElementById('calSelectedPill').textContent = pill;
@@ -1402,6 +1402,7 @@
   }
 
   const smilesTrack = document.getElementById('smilesMarqueeTrack');
+  if (smilesTrack) {
   // Duplicate array once for seamless infinite CSS marquee loop
   smilesTrack.innerHTML = '';
   [...GUEST_SMILE_PHOTOS, ...GUEST_SMILE_PHOTOS].forEach((g) => {
@@ -1415,6 +1416,8 @@
     }
     smilesTrack.appendChild(tile);
   });
+
+  }
 
   /* ==================== CLOSING PAGES 1–3 LOGIC ==================== */
   if (document.getElementById('splitCtaImg')) document.getElementById('splitCtaImg').src = CUSTOM_SECTION_IMGS.mistyCottages; //  ROUTE_EXTRA_IMGS.lake;
