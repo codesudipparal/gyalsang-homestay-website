@@ -141,19 +141,10 @@
         <a href="#booking" class="brush-btn brush-btn--brown" id="storyCta" data-nav-link="booking">
           <span id="storyCtaLabel">PLAN YOUR STAY &rarr;</span>
         </a>
-      </div>
-          <div class="host-profile-card" aria-label="Meet Your Host">
-        <div class="host-avatar-placeholder" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </div>
-        <div class="host-profile-body">
-          <span class="host-profile-eyebrow">MEET YOUR HOST · DIRECT FAMILY STAY</span>
-          <h3 class="host-profile-title">Hosted Directly by the Gyalsang Homestay Family</h3>
-          <p class="host-profile-desc">
-            When you book directly here, you speak straight with the family hosting you in Molatey Tea Garden — no middlemen, no OTA commission.
-            <span class="host-placeholder-note">Host name, short family introduction &amp; real host photo to be added with owner permission before launch.</span>
-          </p>
-        </div>
+        <button type="button" class="host-guide-trigger-btn" data-open-host-guide="host">
+          <span>Meet Your Host · UPI &amp; Travel Guide</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -439,34 +430,6 @@
   </div>
 
   <!-- ==================== SECTION 8: START (REAL CALENDAR + MOVING VISUAL + POPUP BOOKING) ==================== -->
-    <!-- ==================== BEFORE YOU TRAVEL: MOUNTAIN REALITY CHECK ==================== -->
-  <section class="reality-band" id="before-you-travel" aria-labelledby="realityHeading">
-    <div class="reality-container">
-      <div class="reality-head">
-        <span class="reality-eyebrow">HONEST MOUNTAIN EXPECTATIONS</span>
-        <h2 id="realityHeading">Before You Travel — Mountain Reality Check</h2>
-        <p>Clear, honest hill-travel details upfront so you arrive prepared and enjoy a stress-free stay.</p>
-      </div>
-      <div class="reality-grid">
-        <div class="reality-card">
-          <h3>Road &amp; Car Access</h3>
-          <p>Located in Molatey Tea Garden near Tabakoshi–Mirik. Confirm exact last-mile road condition and small car / SUV parking access with the host before departure.</p>
-        </div>
-        <div class="reality-card">
-          <h3>Mobile Network &amp; Wi-Fi</h3>
-          <p>Mountain signal varies by carrier and weather. Please confirm current Jio / Airtel network strength and Wi-Fi availability directly with the host if you plan to work remotely.</p>
-        </div>
-        <div class="reality-card">
-          <h3>Hot Water, Heater &amp; Power</h3>
-          <p>Hill evenings can turn chilly. Confirm geyser timings, room heater availability (and extra charges if any), and inverter power backup with the host prior to arrival.</p>
-        </div>
-        <div class="reality-card">
-          <h3>ID, Pets &amp; House Rules</h3>
-          <p>Check-in: 12:00 PM · Check-out: 10:00–11:00 AM. Valid outstation government ID required for all guests. Local ID &amp; Pets are not allowed.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="booking-band" id="booking">
     <div class="booking-container">
@@ -515,6 +478,7 @@
             </svg>
             <span>BOOK DIRECT NOW &rarr;</span>
           </button>
+          <button type="button" class="host-guide-trigger-btn host-guide-trigger-btn--light" data-open-host-guide="upi" style="margin-top:12px;">Direct UPI (+91 99073 16209) &amp; Mountain Travel Guide &rarr;</button>
         </div>
 
         <!-- Right: Clean White Real-Calendar Card (No Heavy Background) -->
@@ -545,24 +509,6 @@
             </div>
             <button type="button" class="cal-book-link" id="calOpenPopupBtn">BOOK THIS DATE</button>
           </div>
-        </div>
-      </div>
-          <div class="upi-policy-card" aria-label="Direct Booking Advance and Cancellation Policy">
-        <div class="upi-policy-col">
-          <span class="upi-eyebrow">DIRECT ADVANCE PAYMENT (UPI)</span>
-          <h3>Pay Directly to the Host — 0% Commission</h3>
-          <p>Once the host confirms your dates on WhatsApp, confirm your booking by paying the advance directly to the host's verified UPI ID or QR.</p>
-          <div class="upi-box">
-            <strong>Direct UPI Phone Number:</strong> <span>+91 99073 16209 (GPay / PhonePe / Paytm)</span>
-          </div>
-        </div>
-        <div class="upi-policy-col">
-          <span class="upi-eyebrow">CLEAR CANCELLATION POLICY</span>
-          <h3>Transparent Advance &amp; Refund Terms</h3>
-          <ul class="policy-list">
-            <li>Advance percentage &amp; check-in balance terms: <em>Confirm with host on WhatsApp</em>.</li>
-            <li>Date reschedule &amp; cancellation refund window: <em>Confirm exact policy before paying advance</em>.</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -1088,6 +1034,84 @@
       <span>Instagram WhatsApp Line</span>
       <span style="color:#1f8a4c;">+91 99073 16209 &rarr;</span>
     </a>
+  </div>
+
+  
+  <!-- ==================== PREMIUM EDITORIAL POPUP: HOST, TRAVEL REALITY & DIRECT UPI ==================== -->
+  <div class="host-guide-modal" id="hostGuideModal" role="dialog" aria-modal="true" aria-labelledby="hostGuideTitle">
+    <div class="host-guide-head">
+      <div>
+        <span class="host-guide-eyebrow">GYALSANG HOMESTAY · ESSENTIAL STAY GUIDE</span>
+        <h3 id="hostGuideTitle" class="host-guide-title">Host, Travel Reality &amp; Direct UPI</h3>
+      </div>
+      <button type="button" class="host-guide-close" id="closeHostGuideBtn" aria-label="Close guide popup">&times;</button>
+    </div>
+
+    <div class="host-guide-tabs" role="tablist">
+      <button type="button" class="hg-tab active" data-hg-tab="host">Meet Your Host</button>
+      <button type="button" class="hg-tab" data-hg-tab="travel">Before You Travel</button>
+      <button type="button" class="hg-tab" data-hg-tab="upi">Direct UPI &amp; Policy</button>
+    </div>
+
+    <div class="host-guide-body">
+      <!-- TAB 1: MEET YOUR HOST -->
+      <div class="hg-pane active" id="hgPane-host">
+        <div class="hg-host-row">
+          <div class="hg-avatar" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <h4 class="hg-subhead">Direct Family-Hosted Mountain Homestay</h4>
+            <p class="hg-text">
+              Booking directly connects you straight with the hosting family in Molatey Tea Garden, Tabakoshi–Mirik — warm home-cooked meals, quiet hills, and 0% middleman commission.
+            </p>
+            <p class="hg-note">Real host portrait &amp; family bio will be added here with owner permission.</p>
+          </div>
+        </div>
+        <div class="hg-action-row">
+          <a href="https://wa.me/919907316209" target="_blank" rel="noopener noreferrer" class="brush-btn brush-btn--green brush-btn--sm">WhatsApp Host (+91 99073 16209)</a>
+          <a href="tel:+919907316209" class="brush-btn brush-btn--dark brush-btn--sm">Call +91 99073 16209</a>
+        </div>
+      </div>
+
+      <!-- TAB 2: BEFORE YOU TRAVEL -->
+      <div class="hg-pane" id="hgPane-travel">
+        <div class="hg-reality-grid">
+          <div class="hg-mini-card">
+            <h5>Road &amp; Car Access</h5>
+            <p>Located in Molatey Tea Garden near Tabakoshi–Mirik. Confirm exact last-mile hill road condition &amp; car parking with the host before starting.</p>
+          </div>
+          <div class="hg-mini-card">
+            <h5>Mobile Network &amp; Wi-Fi</h5>
+            <p>Hilltop signal varies by carrier &amp; weather. Confirm Jio / Airtel reception and Wi-Fi status directly with the host if working remotely.</p>
+          </div>
+          <div class="hg-mini-card">
+            <h5>Hot Water, Heater &amp; Power</h5>
+            <p>Mountain evenings turn cool. Confirm geyser timings, room heater availability (and charges if any), and inverter backup ahead of arrival.</p>
+          </div>
+          <div class="hg-mini-card">
+            <h5>ID, Pets &amp; Check-in Rules</h5>
+            <p>Check-in 12:00 PM · Check-out 10:00–11:00 AM. Valid outstation government ID required for all guests. Local ID &amp; Pets are not allowed.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DIRECT UPI & CANCELLATION POLICY -->
+      <div class="hg-pane" id="hgPane-upi">
+        <div class="hg-upi-banner">
+          <div>
+            <span class="hg-upi-label">DIRECT BOOKING UPI NUMBER (GPAY / PHONEPE / PAYTM)</span>
+            <div class="hg-upi-number">+91 99073 16209</div>
+          </div>
+          <button type="button" class="brush-btn brush-btn--accent brush-btn--sm" id="copyUpiBtn">Copy Number</button>
+        </div>
+        <ul class="hg-policy-list">
+          <li><strong>Zero Commission:</strong> Confirm dates on WhatsApp first, then pay the booking advance directly via UPI.</li>
+          <li><strong>Advance &amp; Balance:</strong> Confirm exact advance percentage &amp; check-in balance terms directly with the host before transferring.</li>
+          <li><strong>Cancellation &amp; Reschedule:</strong> Confirm the exact refund or date-change window on WhatsApp prior to advance payment.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <div class="promo-toast" id="promoToast" role="status" aria-live="polite"></div>

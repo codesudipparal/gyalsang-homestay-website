@@ -2827,3 +2827,476 @@ img { display: block; max-width: 100%; }
   .shorts-nav-btn { display: none; }
   .short-modal-nav { display: none; }
 }
+
+/* ==================== OWNER SYNC & AUTOMATIC DISCOUNT STYLES ==================== */
+.owner-portal-nav-link {
+  border: 1px solid rgba(199, 91, 42, 0.35);
+  border-radius: 999px;
+  padding: 5px 12px !important;
+  color: #c75b2a !important;
+  font-weight: 700 !important;
+}
+.owner-portal-nav-link:hover {
+  background: rgba(199, 91, 42, 0.1);
+}
+.live-offer-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto 18px;
+  max-width: 720px;
+  background: linear-gradient(135deg, #221c17 0%, #3b2d22 100%);
+  color: #fffdf8;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  box-shadow: 0 8px 22px rgba(34, 28, 23, 0.14);
+}
+.live-offer-pill {
+  background: #c75b2a;
+  color: #fff;
+  font-weight: 800;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.short-discount-badge {
+  background: #c75b2a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+.short-orig-price {
+  text-decoration: line-through;
+  opacity: 0.72;
+  margin-right: 6px;
+  font-weight: 500;
+}
+.estimate-discount-row {
+  color: #2f5d50;
+  font-weight: 700;
+}
+
+/* ==================== V3 UPGRADES: FONTS, SOLID MODALS, REALITY BOX, HOST CARD, DYNAMIC CAL & ADD-ONS ==================== */
+body {
+  font-family: 'Inter', 'Noto Sans Bengali', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+}
+.hero-direct-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+.hero-direct-cta-row .brush-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Solid / High-Contrast Modal Backdrop & Dialogs */
+.modal-backdrop, .overlay-backdrop, #backdrop {
+  background: rgba(15, 11, 8, 0.82) !important;
+  backdrop-filter: blur(5px);
+}
+.booking-modal-dialog, .contact-modal-dialog {
+  background: #fffdf8 !important;
+  opacity: 1 !important;
+  z-index: 1200 !important;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+/* Meet Your Host Card — Full-Width Editorial Strip */
+.host-profile-card {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 24px;
+  background: #faf5ec;
+  border: 1px solid #e3d9c8;
+  border-left: 4px solid #c75b2a;
+  border-radius: 14px;
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 6px 20px rgba(34, 28, 23, 0.05);
+}
+.host-avatar-placeholder {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #e6f0ec;
+  color: #2f5d50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.host-profile-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #2f5d50;
+  margin-bottom: 4px;
+}
+.host-profile-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #221c17;
+}
+.host-profile-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #5c5248;
+  line-height: 1.55;
+}
+.host-placeholder-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #8a7e71;
+  font-style: italic;
+}
+
+/* Before You Travel — Mountain Reality Check */
+.reality-band {
+  background: #f2ebe0;
+  padding: 56px 20px;
+  border-top: 1px solid #e3d9c8;
+  border-bottom: 1px solid #e3d9c8;
+}
+.reality-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.reality-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+.reality-eyebrow {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #c75b2a;
+}
+.reality-head h2 {
+  margin: 6px 0 8px;
+  font-size: 28px;
+  color: #221c17;
+}
+.reality-head p {
+  margin: 0;
+  color: #5c5248;
+  font-size: 15px;
+}
+.reality-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.reality-card {
+  background: #fffdf8;
+  border: 1px solid #e3d9c8;
+  border-radius: 16px;
+  padding: 18px;
+}
+.reality-card h3 {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  color: #2f5d50;
+}
+.reality-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #4f463e;
+  line-height: 1.55;
+}
+
+/* Dynamic Calendar Month Nav + Past Dates */
+.cal-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.cal-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #dfd5c5;
+  background: #fffdf8;
+  color: #221c17;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.cal-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.cal-day.status-past {
+  opacity: 0.38;
+  background: #f1ece4 !important;
+  color: #8c8276 !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+/* Direct UPI Advance & Cancellation Policy Card */
+.upi-policy-card {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 28px;
+  background: #fffdf8;
+  border: 1px solid #e3d9c8;
+  border-radius: 18px;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  box-shadow: 0 10px 28px rgba(34, 28, 23, 0.06);
+}
+.upi-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #c75b2a;
+}
+.upi-policy-col h3 {
+  margin: 5px 0 8px;
+  font-size: 17px;
+  color: #221c17;
+}
+.upi-policy-col p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: #5c5248;
+}
+.upi-box {
+  background: #e6f0ec;
+  border: 1px dashed #2f5d50;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1e4237;
+}
+.policy-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: #4f463e;
+  line-height: 1.65;
+}
+
+/* Add-ons Checkboxes inside Booking Modal */
+.addons-box {
+  margin: 12px 0 14px;
+  padding: 12px 14px;
+  background: #f7f2e8;
+  border: 1px solid #e3d9c8;
+  border-radius: 12px;
+}
+.addons-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #221c17;
+  margin-bottom: 8px;
+}
+.addons-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.addon-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #2c241d;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .reality-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .upi-policy-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .reality-grid { grid-template-columns: 1fr; }
+  .host-profile-card { flex-direction: column; text-align: center; }
+}
+
+/* ==================== PREMIUM 3-TAB EDITORIAL POPUP (HOST, TRAVEL & UPI) ==================== */
+.host-guide-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(47, 93, 80, 0.35);
+  background: rgba(47, 93, 80, 0.06);
+  color: #264c41;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.host-guide-trigger-btn:hover {
+  background: #2f5d50;
+  color: #fffdf8;
+  border-color: #2f5d50;
+}
+.host-guide-trigger-btn--light {
+  border-color: rgba(255, 253, 248, 0.45);
+  background: rgba(255, 253, 248, 0.12);
+  color: #fffdf8;
+}
+.host-guide-trigger-btn--light:hover {
+  background: #fffdf8;
+  color: #221c17;
+}
+.host-guide-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.96);
+  width: min(640px, calc(100vw - 28px));
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #fffdf8;
+  color: #221c17;
+  border: 1px solid #e3d9c8;
+  border-radius: 22px;
+  box-shadow: 0 28px 70px rgba(15, 11, 8, 0.45);
+  z-index: 1250;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.host-guide-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+.host-guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid #ece3d5;
+  background: #faf5ec;
+  border-radius: 22px 22px 0 0;
+}
+.host-guide-eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #c75b2a;
+}
+.host-guide-title {
+  margin: 4px 0 0;
+  font-size: 20px;
+  color: #221c17;
+}
+.host-guide-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e0d6c6;
+  background: #fff;
+  color: #221c17;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.host-guide-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 14px 24px 0;
+  flex-wrap: wrap;
+}
+.hg-tab {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid #dfd5c5;
+  background: #fff;
+  color: #5c5248;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hg-tab.active {
+  background: #221c17;
+  color: #fffdf8;
+  border-color: #221c17;
+}
+.host-guide-body {
+  padding: 18px 24px 24px;
+}
+.hg-pane { display: none; }
+.hg-pane.active { display: block; }
+.hg-host-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.hg-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #e6f0ec;
+  color: #2f5d50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.hg-subhead { margin: 0 0 6px; font-size: 16.5px; color: #221c17; }
+.hg-text { margin: 0 0 6px; font-size: 14px; color: #4f463e; line-height: 1.55; }
+.hg-note { margin: 0; font-size: 12px; color: #8c8174; font-style: italic; }
+.hg-action-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.hg-reality-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.hg-mini-card {
+  background: #faf5ec;
+  border: 1px solid #e6dccb;
+  border-radius: 14px;
+  padding: 14px;
+}
+.hg-mini-card h5 { margin: 0 0 6px; font-size: 14px; color: #2f5d50; }
+.hg-mini-card p { margin: 0; font-size: 13px; color: #4f463e; line-height: 1.5; }
+.hg-upi-banner {
+  background: linear-gradient(135deg, #221c17 0%, #3a2e25 100%);
+  color: #fffdf8;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.hg-upi-label { display: block; font-size: 10.5px; letter-spacing: 0.08em; color: #d8cdc0; font-weight: 700; }
+.hg-upi-number { font-size: 22px; font-weight: 800; letter-spacing: 0.02em; margin-top: 3px; }
+.hg-policy-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: #4f463e; line-height: 1.65; }
+@media (max-width: 560px) {
+  .hg-reality-grid { grid-template-columns: 1fr; }
+  .hg-host-row { flex-direction: column; }
+}

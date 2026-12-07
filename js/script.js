@@ -1459,4 +1459,59 @@
     document.getElementById('footerContactInput').value = '';
     showToast(`Request noted for ${val}! You can also WhatsApp +91 99073 16209 directly.`);
   });
+
+  /* ==================== PREMIUM 3-TAB POPUP (HOST, TRAVEL REALITY & DIRECT UPI) ==================== */
+  const hostGuideModal = document.getElementById('hostGuideModal');
+  const closeHostGuideBtn = document.getElementById('closeHostGuideBtn');
+  const copyUpiBtn = document.getElementById('copyUpiBtn');
+
+  function switchHostGuideTab(tabName) {
+    if (!hostGuideModal) return;
+    hostGuideModal.querySelectorAll('.hg-tab').forEach((t) => t.classList.toggle('active', t.dataset.hgTab === tabName));
+    hostGuideModal.querySelectorAll('.hg-pane').forEach((p) => p.classList.toggle('active', p.id === `hgPane-${tabName}`));
+  }
+
+  function openHostGuidePopup(defaultTab) {
+    if (!hostGuideModal) return;
+    closeOverlays();
+    switchHostGuideTab(defaultTab || 'host');
+    backdrop.classList.add('open');
+    hostGuideModal.classList.add('open');
+  }
+
+  document.querySelectorAll('[data-open-host-guide]').forEach((btn) => {
+    btn.addEventListener('click', () => openHostGuidePopup(btn.dataset.openHostGuide || 'host'));
+  });
+  if (hostGuideModal) {
+    hostGuideModal.querySelectorAll('.hg-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchHostGuideTab(btn.dataset.hgTab));
+    });
+  }
+  if (closeHostGuideBtn) {
+    closeHostGuideBtn.addEventListener('click', () => {
+      if (hostGuideModal) hostGuideModal.classList.remove('open');
+      backdrop.classList.remove('open');
+    });
+  }
+  if (backdrop) {
+    backdrop.addEventListener('click', () => {
+      if (hostGuideModal) hostGuideModal.classList.remove('open');
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && hostGuideModal && hostGuideModal.classList.contains('open')) {
+      hostGuideModal.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+  });
+  if (copyUpiBtn) {
+    copyUpiBtn.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('9907316209').then(() => showToast('UPI Number 9907316209 copied!')).catch(() => showToast('UPI Number: 9907316209'));
+      } else {
+        showToast('UPI Number: 9907316209');
+      }
+    });
+  }
+
 })();
