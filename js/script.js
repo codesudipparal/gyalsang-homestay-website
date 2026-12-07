@@ -1527,4 +1527,42 @@
     });
   }
 
+
+  /* ==================== V10 SIGNATURE: TIME GREETING, COLLAPSIBLE ADD-ONS & SAVE/SHARE STAY ==================== */
+  const heroTimeGreeting = document.getElementById('heroTimeGreeting');
+  if (heroTimeGreeting) {
+    const hr = new Date().getHours();
+    let greet = 'Good Evening from Molatey Tea Garden';
+    if (hr >= 5 && hr < 12) greet = 'Good Morning from Molatey Tea Garden';
+    else if (hr >= 12 && hr < 17) greet = 'Good Afternoon from Molatey Tea Garden';
+    else if (hr >= 21 || hr < 5) greet = 'Quiet Mountain Night · Molatey Tea Garden';
+    heroTimeGreeting.textContent = greet;
+  }
+
+  const toggleAddonsBtn = document.getElementById('toggleAddonsBtn');
+  const addonsGrid = document.getElementById('addonsGrid');
+  if (toggleAddonsBtn && addonsGrid) {
+    toggleAddonsBtn.addEventListener('click', () => {
+      const isOpen = toggleAddonsBtn.getAttribute('aria-expanded') === 'true';
+      toggleAddonsBtn.setAttribute('aria-expanded', String(!isOpen));
+      addonsGrid.classList.toggle('addons-collapsed', isOpen);
+    });
+  }
+
+  const shareStayBtn = document.getElementById('shareStayBtn');
+  if (shareStayBtn) {
+    shareStayBtn.addEventListener('click', async () => {
+      const p = getLiveOwnerPricing();
+      const discText = p.hasDiscount ? ` (${p.percent}% Direct Offer)` : '';
+      const shareText = `Gyalsang Homestay — Molatey Tea Garden, Tabakoshi–Mirik (Darjeeling)\n★ 4.8 (120 Google Reviews) · From ₹${p.offerPrice.toLocaleString('en-IN')}/person${discText}\nDirect Host WhatsApp / Call: +91 99073 16209\nWebsite: ${window.location.origin}${window.location.pathname}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Gyalsang Homestay — Darjeeling Hills', text: shareText, url: window.location.href });
+          return;
+        } catch (e) { /* user cancelled or fallback */ }
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+    });
+  }
+
 })();

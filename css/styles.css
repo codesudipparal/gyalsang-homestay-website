@@ -3691,3 +3691,74 @@ html, body {
     display: none !important;
   }
 }
+
+/* ==================== V10 SIGNATURE: MIST REVEAL, TIME GREETING, SHARE PILL & COLLAPSIBLE ADD-ONS ==================== */
+@keyframes morningMistReveal {
+  0% { filter: blur(8px) brightness(1.06); transform: scale(1.035); opacity: 0.72; }
+  100% { filter: blur(0px) brightness(1); transform: scale(1); opacity: 1; }
+}
+.hero-stage .slide.active .slide-img {
+  animation: morningMistReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-time-greeting {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2f5d50;
+  margin-bottom: 6px;
+}
+.hit-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f4efe6;
+  border: 1px solid #dfd5c5;
+  color: #221c17;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.hit-share-btn:hover {
+  background: #221c17;
+  color: #fffdf8;
+  border-color: #221c17;
+}
+.addons-collapsible {
+  padding: 8px 12px !important;
+  margin: 8px 0 10px !important;
+}
+.addons-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 4px 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2f5d50;
+  cursor: pointer;
+  text-align: left;
+}
+.addons-toggle-btn[aria-expanded="true"] .addons-chevron {
+  transform: rotate(180deg);
+}
+.addons-chevron {
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+.addons-collapsed {
+  display: none !important;
+}
+.addons-grid:not(.addons-collapsed) {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #dfd5c5;
+}
