@@ -3350,3 +3350,185 @@ body {
   color: #fffdf8;
   border-radius: 10px;
 }
+
+/* ==================== V7 MOBILE-FIRST CLUTTER-FREE UX ==================== */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+.mobile-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Sticky App-Style Bottom Bar for Instant Booking & WhatsApp */
+  .mobile-sticky-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    background: rgba(255, 253, 248, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #e5dccb;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+    box-shadow: 0 -8px 24px rgba(24, 18, 12, 0.1);
+  }
+  .msb-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .msb-btn--primary {
+    background: #c75b2a;
+    color: #fffdf8;
+  }
+  .msb-btn--wa {
+    background: #2f5d50;
+    color: #fffdf8;
+  }
+
+  /* Compact, Airy Section Rhythm — Eliminate Endless Scroll */
+  .story-band,
+  .route-band,
+  .rooms-shorts-band,
+  .gallery-band,
+  .booking-band,
+  .reviews-band,
+  .community-band,
+  .mountain-guide-band {
+    padding: 36px 14px !important;
+  }
+  .brush-section-divider svg {
+    height: 28px !important;
+  }
+
+  /* Hero: Clean Above-the-Fold Focus (Remove Secondary Card Clutter on Phone) */
+  .hero-left {
+    padding: 24px 16px 20px !important;
+  }
+  .hero-heading {
+    font-size: 34px !important;
+    line-height: 1.06 !important;
+  }
+  .hero-subtitle {
+    font-size: 14.5px !important;
+  }
+  .hero-cards {
+    display: none !important;
+  }
+  .hero-direct-cta-row {
+    margin: 14px 0 6px !important;
+  }
+  .hero-direct-cta-row .brush-btn {
+    flex: 1;
+    justify-content: center;
+    font-size: 13px !important;
+    padding: 11px 14px !important;
+  }
+
+  /* Our Story: Clean Single-Column Focus (Hide Extra Filler Paragraph on Phone) */
+  .story-band .v-divider,
+  #storyP2 {
+    display: none !important;
+  }
+  .framework-quote {
+    font-size: 18px !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* Scenic Route: Horizontal Swipe Pills & Zero Clutter */
+  .route-sub,
+  .weather-pills,
+  .scroll-hint-chip,
+  #detectRouteBtn {
+    display: none !important;
+  }
+  .corridor-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px !important;
+    padding-bottom: 6px;
+  }
+  .corridor-tab {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 12.5px !important;
+    padding: 8px 13px !important;
+  }
+
+  /* Rooms & Tariff: Clean Swipeable Cards */
+  .live-offer-ribbon {
+    border-radius: 14px !important;
+    padding: 10px 12px !important;
+    font-size: 12.5px !important;
+    text-align: center;
+  }
+  .short-card {
+    min-width: 235px !important;
+    width: 235px !important;
+  }
+
+  /* Booking Calendar: Crisp Thumb-Friendly Touch Targets */
+  .real-cal-card {
+    padding: 14px !important;
+  }
+  .cal-day {
+    min-height: 44px !important;
+    padding: 6px 2px !important;
+  }
+  .cal-day-num {
+    font-size: 13px !important;
+  }
+  .cal-day-tag {
+    font-size: 9px !important;
+  }
+
+  /* Reviews: Hide Noisy Topic Tag Cloud on Mobile */
+  .review-topic-pills,
+  .reviews-topics,
+  .review-tags-row {
+    display: none !important;
+  }
+
+  /* Community / Online Links: Hide Heavy Phone Mockup & Floating Splatter on Mobile */
+  .community-phone-wrap,
+  .smile-splatter-stage,
+  .community-right-collage {
+    display: none !important;
+  }
+
+  /* Split CTA: Clean Single Stack */
+  .split-cta-band {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+  }
+
+  /* Footer: Compact Mobile Layout + Bottom Bar Clearance */
+  .site-footer {
+    padding: 36px 16px 92px !important;
+  }
+  .footer-top {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  /* Popups / Modals: Full-Width Clean Mobile Sheet */
+  .booking-modal-dialog,
+  .host-guide-modal {
+    width: calc(100vw - 20px) !important;
+    max-height: 86vh !important;
+    border-radius: 18px !important;
+  }
+}
