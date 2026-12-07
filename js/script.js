@@ -365,7 +365,7 @@
     name: "Gyalsang Homestay",
     area: "Molatey Tea Garden (Malate Sikari Busty), Tabakoshi–Mirik",
     plusCode: "W5RR+5XF",
-    mapUrl: "https://maps.google.com/maps?cid=320010816883169143",
+    mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Gyalsang+Homestay,+Molatey+Tea+Garden,+Darjeeling,+West+Bengal+734215&travelmode=driving",
     // উপরের Google Maps লিংক থেকে সঠিক decimal lat/lng কপি করে বসান:
     lat: null,
     lng: null
@@ -398,7 +398,7 @@
         name: "Gyalsang Homestay (Molatey)",
         tag: "আপনার গন্তব্য · চা-বাগানের কোলে",
         subtitle: "Check in at Molatey Tea Garden (4 Bedrooms · Max 9 Guests · Plus Code W5RR+5XF).",
-        mapUrl: "https://maps.google.com/maps?cid=320010816883169143",
+        mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Gyalsang+Homestay,+Molatey+Tea+Garden,+Darjeeling,+West+Bengal+734215&travelmode=driving",
         img: CUSTOM_SECTION_IMGS.pineLodge
       }
     ],
@@ -421,7 +421,7 @@
         name: "Gyalsang Homestay (Molatey)",
         tag: "আপনার গন্তব্য · চা-বাগানের কোলে",
         subtitle: "Warm mountain welcome, cozy interiors, and quiet tea-garden evenings.",
-        mapUrl: "https://maps.google.com/maps?cid=320010816883169143",
+        mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Gyalsang+Homestay,+Molatey+Tea+Garden,+Darjeeling,+West+Bengal+734215&travelmode=driving",
         img: CUSTOM_SECTION_IMGS.woodenLoft
       }
     ],
@@ -430,7 +430,7 @@
         name: "Molatey Tea Garden Trail",
         tag: "সকালের চা-বাগান হাঁটা",
         subtitle: "Slow morning walk right outside the homestay through misty tea bushes.",
-        mapUrl: "https://maps.google.com/maps?cid=320010816883169143",
+        mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Gyalsang+Homestay,+Molatey+Tea+Garden,+Darjeeling,+West+Bengal+734215&travelmode=driving",
         img: CUSTOM_SECTION_IMGS.hilltopStay
       },
       {
@@ -548,7 +548,7 @@
 
       const linkMarkup = s.mapUrl
         ? (isDest
-            ? `<a href="${s.mapUrl}" target="_blank" rel="noopener noreferrer" class="brush-btn brush-btn--accent brush-btn--sm">OPEN IN GOOGLE MAPS &rarr;</a>`
+            ? `<a href="${s.mapUrl}" target="_blank" rel="noopener noreferrer" class="brush-btn brush-btn--accent brush-btn--sm">GET LIVE DIRECTIONS &amp; DISTANCE &rarr;</a>`
             : `<a href="${s.mapUrl}" target="_blank" rel="noopener noreferrer" class="snake-map-link">Open Stop on Google Maps &#8599;</a>`)
         : `<span style="font-size:11px;font-weight:600;color:#7a6c5e;">🌿 Ask host for local walking path</span>`;
 
@@ -1555,7 +1555,7 @@
     btn.addEventListener('click', async () => {
       const p = getLiveOwnerPricing();
       const discText = p.hasDiscount ? ` (${p.percent}% Direct Offer)` : '';
-      const shareText = `Gyalsang Homestay — Molatey Tea Garden, Tabakoshi–Mirik (Darjeeling)\n★ 4.8 (120 Google Reviews) · From ₹${p.offerPrice.toLocaleString('en-IN')}/person${discText}\nDirect Host WhatsApp / Call: +91 99073 16209\nGoogle Maps: https://maps.google.com/maps?cid=320010816883169143\nWebsite: ${window.location.origin}${window.location.pathname}`;
+      const shareText = `Gyalsang Homestay — Molatey Tea Garden, Tabakoshi–Mirik (Darjeeling)\n★ 4.8 (120 Google Reviews) · From ₹${p.offerPrice.toLocaleString('en-IN')}/person${discText}\nDirect Host WhatsApp / Call: +91 99073 16209\nGoogle Maps: https://www.google.com/maps/dir/?api=1&destination=Gyalsang+Homestay,+Molatey+Tea+Garden,+Darjeeling,+West+Bengal+734215&travelmode=driving\nWebsite: ${window.location.origin}${window.location.pathname}`;
       if (navigator.share) {
         try {
           await navigator.share({ title: 'Gyalsang Homestay — Darjeeling Hills', text: shareText, url: window.location.href });

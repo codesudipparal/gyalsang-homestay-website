@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gyalsang-homestay-v15';
+const CACHE_NAME = 'gyalsang-homestay-v16';
 const CORE_ASSETS = [
   './',
   './index.html',
