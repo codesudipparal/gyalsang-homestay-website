@@ -382,7 +382,7 @@
         tag: "পাইন বন ও লেকসাইড ব্রেক",
         subtitle: "Pause for hot Darjeeling tea by the pine-lined lakeside before descending toward Tabakoshi.",
         mapUrl: "https://maps.google.com/maps?cid=9156692290927945854",
-        img: CUSTOM_SECTION_IMGS.mistyCottages
+        img: CUSTOM_SECTION_IMGS.pineLodge
       },
       {
         name: "Rameety Dara View Point",

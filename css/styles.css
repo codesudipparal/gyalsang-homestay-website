@@ -3300,3 +3300,21 @@ body {
   .hg-reality-grid { grid-template-columns: 1fr; }
   .hg-host-row { flex-direction: column; }
 }
+
+/* ==================== LUXURY EDITORIAL CLEANUP FOR SCENIC ROUTE (#route) ==================== */
+.snake-stage,
+.snake-journey {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.trail-decor-layer {
+  display: none !important;
+}
+.snake-stop-card,
+.stop-card {
+  background: #ffffff !important;
+  border: 1px solid #e7dfd1 !important;
+  box-shadow: 0 12px 32px rgba(28, 22, 16, 0.06) !important;
+}
