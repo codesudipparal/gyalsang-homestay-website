@@ -38,7 +38,7 @@
     loginSection.classList.remove('hidden');
   }
 
-  // Login Handler (Backend API if configured, else local demo credentials owner / 1234)
+  // Login Handler (Live Backend API when API_BASE_URL is set, else local demo owner / 1234)
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     loginError.style.display = 'none';
@@ -54,13 +54,14 @@
         });
         const data = await res.json();
         if (!res.ok || !data.token) {
+          loginError.textContent = data.error || 'Invalid Owner ID or PIN.';
           loginError.style.display = 'block';
           return;
         }
         setLoggedIn(data.token);
         showToast('Logged in to live backend!');
       } catch (err) {
-        loginError.textContent = 'Backend unreachable. Using demo login failed.';
+        loginError.textContent = 'Backend waking up or unreachable. Wait 30s and try again.';
         loginError.style.display = 'block';
       }
       return;
@@ -83,6 +84,9 @@
       document.querySelectorAll('.tab-pane').forEach((p) => p.classList.add('hidden'));
       btn.classList.add('active');
       document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      if (btn.dataset.tab === 'inquiriesTab') {
+        fetchLiveOwnerInquiries();
+      }
     });
   });
 
@@ -239,24 +243,67 @@
       : `Live price updated to ${Store.formatINR(offer)}!`);
   });
 
-  // ==================== INQUIRIES ====================
+  // ==================== LIVE INQUIRIES FROM SUPABASE ====================
+  async function fetchLiveOwnerInquiries() {
+    const token = getSessionToken();
+    if (!Store.API_BASE_URL || !token) {
+      renderInquiries();
+      return;
+    }
+    try {
+      const res = await fetch(`${Store.API_BASE_URL}/api/owner/inquiries`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      state = Store.saveStateSync({
+        inquiries: data.inquiries || [],
+        bookingNotes: Object.assign({}, state.bookingNotes || {}, data.bookingNotes || {})
+      });
+      renderInquiries();
+      updateStats();
+      selectDay(selectedDay);
+    } catch (e) {
+      renderInquiries();
+    }
+  }
+
   function renderInquiries() {
     const container = document.getElementById('inquiriesList');
     const items = state.inquiries || [];
+    container.innerHTML = '';
+
+    const topBar = document.createElement('div');
+    topBar.style.cssText = 'display:flex;justify-content:flex-end;margin-bottom:8px;';
+    topBar.innerHTML = `<button type="button" id="refreshInqBtn" class="btn btn-ghost btn-sm">&#8635; Refresh Live Inquiries</button>`;
+    topBar.querySelector('#refreshInqBtn').addEventListener('click', async () => {
+      await fetchLiveOwnerInquiries();
+      showToast('Inquiries refreshed from live database!');
+    });
+    container.appendChild(topBar);
+
     if (!items.length) {
-      container.innerHTML = `<div style="padding:18px;color:#6c6258;font-size:14px;">No website inquiries recorded yet. Open <strong>index.html</strong>, open the Booking Popup, and click "Send Inquiry on WhatsApp" to test!</div>`;
+      const empty = document.createElement('div');
+      empty.style.cssText = 'padding:18px;color:#6c6258;font-size:14px;';
+      empty.innerHTML = 'No website inquiries recorded yet. When any guest clicks "Send Inquiry on WhatsApp" on your live website, it will appear here automatically!';
+      container.appendChild(empty);
       return;
     }
-    container.innerHTML = '';
+
     items.forEach((inq) => {
+      const isConfirmed = inq.status === 'CONFIRMED';
+      const timeLabel = inq.createdAt ? new Date(inq.createdAt).toLocaleString() : '';
+      const discText = inq.discountPercent ? ` · ${inq.discountPercent}% OFF` : '';
       const div = document.createElement('div');
       div.className = 'inquiry-item';
       div.innerHTML = `
         <div>
-          <strong>${inq.guestName || 'Guest'}</strong> · <span style="color:#2f5d50;font-weight:700;">${inq.day} ${state.monthLabel}</span>
-          <div style="font-size:13px;color:#6c6258;">${inq.guests} guest(s) · ${inq.nights} night(s) · Est: ${Store.formatINR(inq.totalEstimate)}</div>
+          <strong>${inq.guestName || 'Guest'}</strong> · <span style="color:#2f5d50;font-weight:700;">${inq.day} ${inq.monthLabel || state.monthLabel}</span>
+          <span style="margin-left:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:${isConfirmed ? '#e6f0ec' : '#fdf2dd'};color:${isConfirmed ? '#2f5d50' : '#8c5609'};">${inq.status || 'PENDING'}</span>
+          <div style="font-size:13px;color:#6c6258;">${inq.guests} guest(s) · ${inq.nights} night(s) · Est: ${Store.formatINR(inq.totalEstimate)}${discText}</div>
+          ${timeLabel ? `<div style="font-size:11.5px;color:#8e8478;margin-top:2px;">Received: ${timeLabel}</div>` : ''}
         </div>
-        <button type="button" class="btn btn-primary btn-sm">Mark ${inq.day} Dec Booked</button>
+        <button type="button" class="btn ${isConfirmed ? 'btn-ghost' : 'btn-primary'} btn-sm">${isConfirmed ? 'Booked ✓' : `Mark ${inq.day} Booked`}</button>
       `;
       div.querySelector('button').addEventListener('click', async () => {
         selectedDay = Number(inq.day);
@@ -264,6 +311,20 @@
         document.getElementById('dayGuestName').value = inq.guestName || 'Website Guest';
         document.getElementById('dayBookingNote').value = `${inq.guests}G · ${inq.nights}N (Confirmed)`;
         await saveSelectedDay();
+
+        if (Store.API_BASE_URL && getSessionToken() && inq.id) {
+          try {
+            await fetch(`${Store.API_BASE_URL}/api/owner/inquiries/${inq.id}`, {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${getSessionToken()}`
+              },
+              body: JSON.stringify({ status: 'CONFIRMED' })
+            });
+          } catch (e) { /* ignore */ }
+        }
+        await fetchLiveOwnerInquiries();
       });
       container.appendChild(div);
     });
@@ -276,8 +337,8 @@
     labelInput.value = state.pricing.offerLabel || 'Direct Host Booking Offer';
     updateDiscountPreview();
     selectDay(selectedDay);
-    renderInquiries();
     updateStats();
+    await fetchLiveOwnerInquiries();
   }
 
   if (getSessionToken()) {
