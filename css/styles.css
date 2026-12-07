@@ -3781,3 +3781,22 @@ html, body {
   border: 1px solid #dfd5c5 !important;
   padding: 0 !important;
 }
+
+/* ==================== V11.1 MOBILE NAVBAR ZERO-OVERLAP FIX (360px+) ==================== */
+@media (max-width: 768px) {
+  /* Hide duplicate BOOK DIRECT & Share buttons from Top Navbar on mobile (both are in the Sticky Bottom Bar!) */
+  .navbar [data-nav-link="booking"],
+  .navbar .share-nav-btn {
+    display: none !important;
+  }
+  .navbar-inner {
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+  /* Keep Bottom Sticky Bar buttons crisp on 1 single line even on 360px phones */
+  .msb-btn {
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+    padding: 0 10px !important;
+  }
+}
