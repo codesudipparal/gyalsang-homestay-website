@@ -3318,3 +3318,26 @@ body {
   border: 1px solid #e7dfd1 !important;
   box-shadow: 0 12px 32px rgba(28, 22, 16, 0.06) !important;
 }
+
+/* ==================== ACHARYA-PRASHANT STYLE DRY-BRUSH SECTION DIVIDERS ==================== */
+.reviews-band {
+  border-top: none !important;
+}
+.brush-section-divider {
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  margin: -1px 0;
+  position: relative;
+  z-index: 2;
+}
+.brush-section-divider svg {
+  display: block;
+  width: 100%;
+  height: 54px;
+}
+@media (max-width: 768px) {
+  .brush-section-divider svg {
+    height: 36px;
+  }
+}
