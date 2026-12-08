@@ -548,7 +548,7 @@
 
       const linkMarkup = s.mapUrl
         ? (isDest
-            ? `<a href="${s.mapUrl}" target="_blank" rel="noopener noreferrer" class="brush-btn brush-btn--accent brush-btn--sm">GET LIVE DIRECTIONS &amp; DISTANCE &rarr;</a>`
+            ? `<a href="${s.mapUrl}" target="_blank" rel="noopener noreferrer" class="brush-btn brush-btn--accent brush-btn--sm">GET DIRECTIONS &rarr;</a>`
             : `<a href="${s.mapUrl}" target="_blank" rel="noopener noreferrer" class="snake-map-link">Open Stop on Google Maps &#8599;</a>`)
         : `<span style="font-size:11px;font-weight:600;color:#7a6c5e;">🌿 Ask host for local walking path</span>`;
 
@@ -1668,5 +1668,44 @@
       }
     }, { passive: true });
   })();
+
+
+  /* ==================== V17 NATIVE PHONE MAP APP LAUNCHER (ANDROID / IOS / DESKTOP) ==================== */
+  function openNativeMapDirections(destinationQuery) {
+    const q = encodeURIComponent(destinationQuery || 'Gyalsang Homestay, Molatey Tea Garden, Darjeeling, West Bengal 734215');
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+
+    if (isIOS) {
+      // Launches built-in Apple Maps directly with live route & distance from current GPS
+      window.location.href = `maps://?daddr=${q}&dirflg=d`;
+      return;
+    }
+    if (isAndroid) {
+      // Launches built-in Android Google Maps app directly with destination & live distance
+      window.location.href = `intent://maps.google.com/maps?daddr=${q}&directionsmode=driving#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=${encodeURIComponent('https://www.google.com/maps/dir/?api=1&destination=' + q + '&travelmode=driving')};end`;
+      return;
+    }
+    // Desktop fallback
+    window.open(`https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving`, '_blank', 'noopener,noreferrer');
+  }
+
+  // Intercept all Google Maps links dynamically (including route cards rendered on tab switch)
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href*="google.com/maps"], a[href*="maps.google.com"]');
+    if (!a) return;
+    const ua = navigator.userAgent || '';
+    if (/Android|iPhone|iPad|iPod/i.test(ua)) {
+      ev.preventDefault();
+      // Extract stop name if inside a stop card, else default to Gyalsang Homestay
+      const card = a.closest('.stop-card, .snake-stop-card');
+      const titleEl = card ? card.querySelector('h3, h4, .stop-title') : null;
+      const dest = (titleEl && !/Gyalsang/i.test(titleEl.textContent))
+        ? `${titleEl.textContent.trim()}, Mirik, Darjeeling, West Bengal`
+        : 'Gyalsang Homestay, Molatey Tea Garden, Darjeeling, West Bengal 734215';
+      openNativeMapDirections(dest);
+    }
+  });
 
 })();
