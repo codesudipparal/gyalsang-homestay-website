@@ -1708,4 +1708,97 @@
     }
   });
 
+
+  /* ==================== V18 FLEXIBLE MIN-TO-FULL UPI ADVANCE PAYMENT LOGIC ==================== */
+  // Update HOST_UPI_ID with the owner's exact GPay/PhonePe/Paytm UPI handle if different from @upi
+  const HOST_UPI_ID = '9907316209@upi';
+  const HOST_UPI_NAME = 'Gyalsang Homestay';
+  const MIN_ADVANCE_PCT = 0.30; // Fixed 30% minimum advance
+
+  const toggleUpiPayBtn = document.getElementById('toggleUpiPayBtn');
+  const upiPayBody = document.getElementById('upiPayBody');
+  const upiPayAmountInput = document.getElementById('upiPayAmountInput');
+  const upiMinLabel = document.getElementById('upiMinLabel');
+  const upiMaxLabel = document.getElementById('upiMaxLabel');
+  const upiBtnAmtLabel = document.getElementById('upiBtnAmtLabel');
+  const upiAppPayBtn = document.getElementById('upiAppPayBtn');
+  let activeUpiPct = 30;
+
+  function getCurrentBookingTotal() {
+    const guests = Number(guestCountEl ? guestCountEl.value : 2);
+    const nights = Number(nightCountEl ? nightCountEl.value : 2);
+    const p = getLiveOwnerPricing();
+    return Math.max(500, p.offerPrice * guests * nights);
+  }
+
+  function syncUpiLinkFromAmount() {
+    if (!upiPayAmountInput || !upiAppPayBtn) return;
+    const total = getCurrentBookingTotal();
+    const minAmt = Math.max(500, Math.round((total * MIN_ADVANCE_PCT) / 100) * 100);
+    let amt = Math.round(Number(upiPayAmountInput.value) || minAmt);
+    if (amt < minAmt) amt = minAmt;
+    if (amt > total) amt = total;
+
+    if (upiMinLabel) upiMinLabel.textContent = `₹${minAmt.toLocaleString('en-IN')}`;
+    if (upiMaxLabel) upiMaxLabel.textContent = `₹${total.toLocaleString('en-IN')}`;
+    if (upiBtnAmtLabel) upiBtnAmtLabel.textContent = `₹${amt.toLocaleString('en-IN')}`;
+    upiPayAmountInput.min = String(minAmt);
+    upiPayAmountInput.max = String(total);
+
+    const note = `Gyalsang Homestay Booking ${selectedDay} ${HOMESTAY_BOOKING_CONFIG.monthLabel}`;
+    const upiUrl = `upi://pay?pa=${encodeURIComponent(HOST_UPI_ID)}&pn=${encodeURIComponent(HOST_UPI_NAME)}&am=${amt}&cu=INR&tn=${encodeURIComponent(note)}`;
+    upiAppPayBtn.href = upiUrl;
+  }
+
+  function applyUpiPreset(pct) {
+    activeUpiPct = pct;
+    const total = getCurrentBookingTotal();
+    const minAmt = Math.max(500, Math.round((total * MIN_ADVANCE_PCT) / 100) * 100);
+    let target = pct === 100 ? total : Math.max(minAmt, Math.round((total * (pct / 100)) / 100) * 100);
+    if (upiPayAmountInput) upiPayAmountInput.value = String(target);
+    document.querySelectorAll('.upi-chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.upiPct) === pct));
+    syncUpiLinkFromAmount();
+  }
+
+  if (toggleUpiPayBtn && upiPayBody) {
+    toggleUpiPayBtn.addEventListener('click', () => {
+      const open = toggleUpiPayBtn.getAttribute('aria-expanded') === 'true';
+      toggleUpiPayBtn.setAttribute('aria-expanded', String(!open));
+      upiPayBody.classList.toggle('addons-collapsed', open);
+      if (!open) applyUpiPreset(activeUpiPct);
+    });
+  }
+  document.querySelectorAll('.upi-chip').forEach((chip) => {
+    chip.addEventListener('click', () => applyUpiPreset(Number(chip.dataset.upiPct)));
+  });
+  if (upiPayAmountInput) {
+    upiPayAmountInput.addEventListener('input', () => {
+      document.querySelectorAll('.upi-chip').forEach((c) => c.classList.remove('active'));
+      syncUpiLinkFromAmount();
+    });
+    upiPayAmountInput.addEventListener('blur', () => {
+      const total = getCurrentBookingTotal();
+      const minAmt = Math.max(500, Math.round((total * MIN_ADVANCE_PCT) / 100) * 100);
+      let v = Number(upiPayAmountInput.value) || minAmt;
+      if (v < minAmt) { v = minAmt; showToast(`Minimum advance is ₹${minAmt.toLocaleString('en-IN')}`); }
+      if (v > total) v = total;
+      upiPayAmountInput.value = String(v);
+      syncUpiLinkFromAmount();
+    });
+  }
+  if (upiAppPayBtn) {
+    upiAppPayBtn.addEventListener('click', (e) => {
+      syncUpiLinkFromAmount();
+      const ua = navigator.userAgent || '';
+      if (!/Android|iPhone|iPad|iPod/i.test(ua)) {
+        e.preventDefault();
+        showToast(`On mobile this opens GPay/PhonePe/Paytm. UPI Number: +91 99073 16209 (${upiBtnAmtLabel ? upiBtnAmtLabel.textContent : ''})`);
+      }
+    });
+  }
+  [guestCountEl, nightCountEl].filter(Boolean).forEach((el) => {
+    el.addEventListener('change', () => applyUpiPreset(activeUpiPct));
+  });
+  applyUpiPreset(30);
+
 })();

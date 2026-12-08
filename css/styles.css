@@ -4001,3 +4001,94 @@ body {
   padding: 9px 14px !important;
   line-height: 1.25 !important;
 }
+
+/* ==================== V18 CONSISTENT REEL/HERO/ROUTE SIZING (ALL DISPLAYS) & UPI PAYMENT PANEL ==================== */
+/* Consistent, balanced 9:16 Reel card size across Phone (360px), iPad Mini (768px) & Desktop (1440px) */
+.short-card {
+  width: clamp(238px, 64vw, 272px) !important;
+  min-width: clamp(238px, 64vw, 272px) !important;
+  max-width: 272px !important;
+  height: clamp(370px, 52vh, 435px) !important;
+}
+@media (min-width: 600px) {
+  .short-card {
+    width: 266px !important;
+    min-width: 266px !important;
+    max-width: 266px !important;
+    height: 430px !important;
+  }
+}
+
+/* Balanced Hero Photo & Centered Route Cards on Tablet / iPad Mini (600px - 1024px) */
+@media (max-width: 1024px) {
+  .hero-right,
+  .hero-slider,
+  .hero-track {
+    min-height: clamp(300px, 44vh, 440px) !important;
+  }
+  .stop-card,
+  .snake-stop-card {
+    width: min(560px, 100%) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* Flexible Min-to-Full UPI Payment Panel inside Booking Modal */
+.upi-pay-panel {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: #faf5ec;
+  border: 1px solid #dfd5c5;
+  border-radius: 12px;
+}
+.upi-pay-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #dfd5c5;
+}
+.upi-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.upi-chip {
+  flex: 1;
+  min-width: 92px;
+  padding: 7px 8px;
+  border-radius: 999px;
+  border: 1px solid #d8cebe;
+  background: #fff;
+  color: #221c17;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.upi-chip.active {
+  background: #2f5d50;
+  color: #fffdf8;
+  border-color: #2f5d50;
+}
+.upi-amount-row label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a4139;
+  margin-bottom: 5px;
+}
+.upi-amount-row input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d8cebe;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #221c17;
+}
+.upi-helper-note {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #5c5248;
+  text-align: center;
+}

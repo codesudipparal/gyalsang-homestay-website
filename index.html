@@ -209,9 +209,7 @@
       </div>
 
       <div class="rooms-bottom-bar">
-        <div class="rooms-tariff-note">
-          <strong>Note:</strong> Demo preview visuals are currently shown. Replace with real Gyalsang Homestay room photos or MP4 reels in <code>room gallery</code>. Exact seasonal &amp; meal-plan tariff confirmed directly with the host.
-        </div>
+        
         <button class="brush-btn brush-btn--accent brush-btn--sm" id="roomsAskTariffBtn" type="button">
           CHECK ROOM AVAILABILITY &rarr;
         </button>
@@ -748,6 +746,29 @@
       <div class="estimate-total">
         <span>Estimated Starting Total</span>
         <span id="estTotalAmt">₹5,200 + taxes</span>
+      </div>
+    </div>
+
+    
+    <div class="upi-pay-panel" id="upiPayPanel">
+      <button type="button" class="addons-toggle-btn" id="toggleUpiPayBtn" aria-expanded="false">
+        <span>+ Pay Advance or Full Amount via UPI App (Optional)</span>
+        <svg class="addons-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="upi-pay-body addons-collapsed" id="upiPayBody">
+        <div class="upi-preset-row">
+          <button type="button" class="upi-chip active" data-upi-pct="30">Min Advance (30%)</button>
+          <button type="button" class="upi-chip" data-upi-pct="50">50% Advance</button>
+          <button type="button" class="upi-chip" data-upi-pct="100">Full Pay (100%)</button>
+        </div>
+        <div class="upi-amount-row">
+          <label for="upiPayAmountInput">Choose Amount (Min <span id="upiMinLabel">₹1,500</span> – Max <span id="upiMaxLabel">₹5,200</span>)</label>
+          <input type="number" id="upiPayAmountInput" class="calc-input" min="500" step="100" value="1600" />
+        </div>
+        <a href="#" id="upiAppPayBtn" class="brush-btn brush-btn--accent" style="width:100%;margin-top:8px;justify-content:center;">
+          PAY <span id="upiBtnAmtLabel">₹1,600</span> ON UPI APP &rarr;
+        </a>
+        <div class="upi-helper-note">Opens GPay / PhonePe / Paytm on mobile · UPI Phone: <strong>+91 99073 16209</strong></div>
       </div>
     </div>
 
